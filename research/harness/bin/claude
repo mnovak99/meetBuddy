@@ -1,0 +1,4 @@
+#!/bin/sh
+# Measurement shim (see ../claude_trace.py). Only used when the research runner puts this
+# directory first in PATH; production never sees it.
+exec "${MB_PYTHON:-python3}" "$(dirname "$0")/../claude_trace.py" "$@"

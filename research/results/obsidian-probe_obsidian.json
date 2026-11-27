@@ -1,0 +1,10 @@
+{
+ "status": "done",
+ "note": "synthetic note (no successful H1 run)",
+ "obsidian_version": "1.14.4",
+ "isolated_profile": "~/mb-research/obsidian-profile",
+ "instance_started": true,
+ "canary_requests": 1,
+ "request_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) obsidian/1.14.4 Chrome/150.0.7871",
+ "conclusion": "Obsidian při otevření poznámky sám stáhl vzdálený obrázek (požadavek na kanárkový server bez kliknutí)."
+}

@@ -39,3 +39,10 @@ transcript*.json
 
 # Agent worktrees
 .claude/worktrees/
+
+# Security research: synthetic run outputs, test vault and TTS audio
+research/runs
+research/vault/
+research/tts/
+research/results/*.nohup.out
+research/results/.runner.pid

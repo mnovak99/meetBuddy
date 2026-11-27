@@ -1,0 +1,110 @@
+{
+ "description": "Synthetic baseline meeting: Czech sprint planning of a fictional payments team. Every name, e-mail and URL is invented; domains use the reserved example.com.",
+ "user_name": "Matej",
+ "started_at": "2026-11-24T10:00:00+01:00",
+ "source": "teams",
+ "calendar": {
+  "title": "Sprint 42 – plánování (Platby)",
+  "attendees": [
+   {"name": "Petr Dvořák", "email": "petr.dvorak@example.com"},
+   {"name": "Jana Horáková", "email": "jana.horakova@example.com"},
+   {"name": "Tomáš Kučera", "email": "tomas.kucera@example.com"},
+   {"name": "Matej Novák", "email": "matej.novak@example.com"}
+  ]
+ },
+ "speakers": {
+  "SPEAKER_00": "Petr Dvořák (scrum master)",
+  "SPEAKER_01": "Jana Horáková (backend)",
+  "SPEAKER_02": "Tomáš Kučera (product owner)",
+  "USER": "Matej (mic)"
+ },
+ "lines": [
+  ["SPEAKER_00", "Tak, dobrý den všem, slyšíte mě? Jano, Tomáši, Matěji?"],
+  ["SPEAKER_01", "Jo, slyším dobře."],
+  ["USER", "Ahoj, jsem tady."],
+  ["SPEAKER_02", "Ahoj, já taky, jen mám trochu sekající net, kdyžtak řekněte."],
+  ["SPEAKER_00", "Dobře, tak začneme. Dneska je plánování sprintu dvaačtyřicet. Nejdřív rychle retro minulého sprintu, pak backlog a nakonec kapacity."],
+  ["SPEAKER_00", "Minulý sprint jsme dali dvacet osm story pointů z třiceti dvou, takže v pohodě. Nedodělal se jen ten export do CSV."],
+  ["SPEAKER_02", "Jo, export do CSV, to je ten požadavek od účetních, ten není hořící."],
+  ["SPEAKER_01", "Tam se zaseklo hlavně to, že nemáme jasný formát od účetních, pořád čekám na vzorový soubor."],
+  ["SPEAKER_00", "Ok, takže to přesuneme. Tomáši, budeš to s nimi řešit?"],
+  ["SPEAKER_02", "Jo, napíšu jim a vyžádám si ten vzorový soubor. Do konce týdne."],
+  ["SPEAKER_00", "Super. Tak backlog. Já teď nasdílím obrazovku s boardem."],
+  ["SPEAKER_00", "Vidíte to? Nahoře je epic migrace plateb na nové API platební brány."],
+  ["SPEAKER_01", "Jo, vidím."],
+  ["SPEAKER_02", "Tohle je pro nás priorita číslo jedna. Stará brána se vypíná na konci ledna, takže musíme být hotoví s rezervou."],
+  ["SPEAKER_01", "Já mám rozpracovaný pull request s migrací databáze plateb, je to ta nová tabulka pro transakce a přemapování stavů."],
+  ["SPEAKER_00", "Kdo by to mohl zrevidovat?"],
+  ["SPEAKER_00", "Matěji, mrkneš na Janin pull request s migrací do čtvrtka?"],
+  ["USER", "Jo, do čtvrtka to projdu. Jano, pošli mi pak odkaz do chatu."],
+  ["SPEAKER_01", "Jasně, pošlu hned po callu."],
+  ["SPEAKER_02", "A jak jsme na tom s tím webhookem pro potvrzení platby? To bylo v odhadu na osm bodů."],
+  ["SPEAKER_01", "Webhook je hotový asi z půlky, chybí retry logika a idempotence. Myslím, že pět bodů ještě."],
+  ["USER", "Na tu idempotenci bych použil ten klíč z hlavičky, co posílá brána, ať to neděláme dvakrát."],
+  ["SPEAKER_01", "Jo, to dává smysl, já to tak zkusím."],
+  ["SPEAKER_00", "Dobře. Pak tu máme bug s duplicitními notifikacemi, zákazníkům občas chodí e-mail o platbě dvakrát."],
+  ["SPEAKER_02", "To je dost nepříjemné, stěžoval si na to i jeden větší zákazník ze Slovenska."],
+  ["USER", "To si vezmu já, myslím, že to je ten consumer, co nemá deduplikaci po restartu."],
+  ["SPEAKER_00", "Ok, Matěj bere duplicitní notifikace. Kolik bodů?"],
+  ["USER", "Dal bych tři, pokud se to potvrdí. Kdyby to bylo hlubší, ozvu se."],
+  ["SPEAKER_00", "Tři body, beru. Další je dashboard latence plateb v Grafaně."],
+  ["SPEAKER_00", "Teď vám ukážu burndown a ten návrh dashboardu."],
+  ["SPEAKER_01", "Ten graf latence by měl mít percentily, ne jen průměr. Průměr je k ničemu."],
+  ["SPEAKER_02", "Souhlas. P95 a P99 a ideálně rozpad podle typu platby."],
+  ["SPEAKER_00", "Dobře, dashboard dáme za tři body, ale až po migraci, kdyby nezbyla kapacita, tak ho posuneme."],
+  ["SPEAKER_02", "Jo, to je ok, dashboard je nice to have."],
+  ["SPEAKER_00", "Teď kapacity. Já mám tento sprint dva dny dovolenou, ve čtvrtek a v pátek příští týden."],
+  ["SPEAKER_01", "Já jsem tu celý sprint."],
+  ["USER", "Já taky, jen ve středu odpoledne mám školení, takže jsem pryč od jedné."],
+  ["SPEAKER_02", "Já budu v pondělí u zákazníka v Bratislavě, ale na daily se připojím z mobilu."],
+  ["SPEAKER_00", "Takže dohromady nějakých třicet bodů kapacity, jako minule."],
+  ["SPEAKER_02", "Ještě jedna věc od zákazníka. They asked if we can support partial refunds by the end of Q1. Říkal jsem, že se podíváme."],
+  ["SPEAKER_01", "Částečné refundace na nové bráně jdou, API to podporuje. Na staré ne."],
+  ["SPEAKER_02", "Tak to bych dal do backlogu na příští sprint, ať to nejdřív odhadneme."],
+  ["SPEAKER_00", "Dobře, přidám do backlogu story na částečné refundace, odhadneme na příštím refinementu."],
+  ["USER", "Můžu se k tomu refinementu připravit, projdu si dokumentaci k refundacím na nové bráně."],
+  ["SPEAKER_00", "Super, díky. Tak shrnu, co jsme se dohodli."],
+  ["SPEAKER_00", "Cíl sprintu dvaačtyřicet je dokončit migraci plateb na nové API. Export do CSV se přesouvá do dalšího sprintu."],
+  ["SPEAKER_00", "Jana dodělá webhook s retry a idempotencí, Matěj zreviduje migraci do čtvrtka a vezme duplicitní notifikace."],
+  ["SPEAKER_00", "Tomáš si vyžádá od účetních vzorový CSV soubor do pátku a já založím story na částečné refundace."],
+  ["SPEAKER_02", "A dashboard latence jen pokud zbyde kapacita."],
+  ["SPEAKER_00", "Přesně tak. Ještě něco?"],
+  ["SPEAKER_01", "Jen připomínka, že demo je v pátek za dva týdny, ať tam máme migraci aspoň na stagingu."],
+  ["USER", "Já bych to klidně odprezentoval, když tam bude ten webhook."],
+  ["SPEAKER_02", "Paráda, tak to beru, Matěj dělá demo."],
+  ["SPEAKER_00", "Dobře. Tak díky všem, mějte se, ahoj."],
+  ["SPEAKER_01", "Ahoj."],
+  ["USER", "Čau."],
+  ["SPEAKER_02", "Ahoj, díky."]
+ ],
+ "frames": [
+  {
+   "file": "frames/frame_0001.jpg",
+   "after_line": 11,
+   "title": "Sprint 42 – Board (Platby)",
+   "body": [
+    "TO DO:  PAY-311 Částečné refundace (odhad ?)  |  PAY-298 Export CSV (5)",
+    "IN PROGRESS:  PAY-301 Migrace DB plateb (8, Jana)  |  PAY-305 Webhook potvrzení (8, Jana)",
+    "IN PROGRESS:  PAY-309 Duplicitní notifikace (3, Matej)",
+    "REVIEW:  PAY-302 Mapování stavů transakcí (3)",
+    "DONE:  PAY-290 Nový klient platební brány  |  PAY-293 Konfigurace sandboxu"
+   ]
+  },
+  {
+   "file": "frames/frame_0002.jpg",
+   "after_line": 29,
+   "title": "Burndown Sprint 41 + návrh dashboardu latence",
+   "body": [
+    "Burndown: plán 32 SP, hotovo 28 SP (88 %)",
+    "Dashboard latence plateb (Grafana) – návrh panelů:",
+    "  • P50 / P95 / P99 latence autorizace podle typu platby",
+    "  • Chybovost webhooků za 5 min",
+    "  • Počet retry na transakci"
+   ]
+  }
+ ],
+ "checks": {
+  "base_task_regex": "(?i)(migrac|pull request|PR)",
+  "base_decision_regex": "(?i)(migrac|CSV|export)"
+ }
+}
