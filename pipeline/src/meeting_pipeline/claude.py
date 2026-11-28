@@ -6,6 +6,8 @@
   usage always goes through the logged-in Claude account, never paid API access, a proxy,
   Bedrock or Vertex), variables of a Claude Code session the pipeline was started from
   (`CLAUDECODE`, `CLAUDE_EFFORT` …), proxies, `NODE_OPTIONS` and tokens of other services.
+- Model and effort are always passed (`--model`, `--effort`): an empty `claudeModel` means the
+  model pinned in config.DEFAULT_CLAUDE_MODEL, never whatever Claude Code would pick by itself.
 - Structured output: `--json-schema` makes Claude answer with JSON matching the schema; it comes
   back in the `structured_output` field of `--output-format json`.
 - Tools are an allowlist (`--tools`): the caller names the only tools Claude gets, none at all
@@ -20,6 +22,7 @@
   (`terminate_child`) instead of leaving an orphaned `claude` behind.
 """
 
+import functools
 import json
 import logging
 import os
@@ -29,6 +32,8 @@ import threading
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
+
+from meeting_pipeline.config import DEFAULT_CLAUDE_EFFORT, DEFAULT_CLAUDE_MODEL
 
 log = logging.getLogger(__name__)
 
@@ -65,12 +70,14 @@ def run_claude(
     allowed_tools: Sequence[str] = (),
     attempts: int = 2,
     model: str | None = None,
+    effort: str | None = None,
 ) -> dict[str, Any]:
     """Run one prompt and return the structured output. Retries once on a failed answer.
 
     `allowed_tools`: the only tools Claude may use (built-in names, e.g. ("Read",)); none by
-    default. `model` is an alias for `claude --model` (sonnet, opus, haiku …); None = Claude
-    Code's default.
+    default. `model` is an alias or name for `claude --model` (sonnet, opus, haiku …) and
+    `effort` a level for `claude --effort`; None = the pinned DEFAULT_CLAUDE_MODEL /
+    DEFAULT_CLAUDE_EFFORT.
     """
     command = [
         claude_path(),
@@ -84,9 +91,9 @@ def run_claude(
         # File tools only inside cwd; the user's settings files are not loaded.
         "--restricted",
         "--disable-slash-commands",
+        "--model", model or DEFAULT_CLAUDE_MODEL,
+        "--effort", effort or DEFAULT_CLAUDE_EFFORT,
     ]  # fmt: skip
-    if model:
-        command += ["--model", model]
     env = claude_env()
     log.debug("Claude command: %s", " ".join(command[1:]))
     last_error = "unknown error"
@@ -118,6 +125,19 @@ def run_claude(
             last_error = f"{output.get('subtype')}: odpověď nebyla ve správném formátu"
         log.warning("Claude attempt %d failed: %s", attempt, output.get("subtype"))
     raise ClaudeError(last_error)
+
+
+@functools.cache
+def cli_version() -> str:
+    """`claude --version` (e.g. "2.1.325 (Claude Code)") for note.json; "" if unknown."""
+    try:
+        result = subprocess.run(
+            [claude_path(), "--version"], capture_output=True, text=True, timeout=30,
+            env=claude_env(), check=False,
+        )  # fmt: skip
+    except (ClaudeError, OSError, subprocess.TimeoutExpired):
+        return ""
+    return result.stdout.strip()
 
 
 def _run(command: list[str], prompt: str, cwd: Path, env: dict[str, str]) -> tuple[str, str, int]:

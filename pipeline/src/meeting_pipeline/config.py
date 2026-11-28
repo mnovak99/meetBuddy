@@ -12,6 +12,11 @@ from pathlib import Path
 
 SUPPORT_DIR = Path.home() / "Library" / "Application Support" / "MeetingAssistant"
 DEFAULT_WHISPER_MODEL = "mlx-community/whisper-large-v3-turbo"
+# Claude model and effort used when config.json names no model. Pinned here, not left to the
+# user's Claude Code settings: the calls run with --restricted (which ignores those settings) and
+# a note must not silently change because Claude Code's own default changed.
+DEFAULT_CLAUDE_MODEL = "claude-opus-5-5"
+DEFAULT_CLAUDE_EFFORT = "high"
 DEFAULT_LANGUAGES = ("cs", "sk", "en")
 SUPPORTED_LANGUAGES = ("cs", "sk", "en", "de", "pl")
 
@@ -23,7 +28,7 @@ class Config:
     # Languages Whisper may detect; a chunk in another language is redone in the first one.
     transcript_languages: tuple[str, ...] = DEFAULT_LANGUAGES
     whisper_model: str = DEFAULT_WHISPER_MODEL
-    # Alias for `claude --model`; empty = Claude Code's default.
+    # Alias for `claude --model`; empty = DEFAULT_CLAUDE_MODEL.
     claude_model: str = ""
     note_include_transcript: bool = True
     append_tasks_to_list: bool = True

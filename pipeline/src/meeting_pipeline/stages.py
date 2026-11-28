@@ -12,8 +12,8 @@ import numpy as np
 
 from meeting_pipeline import models
 from meeting_pipeline.audio import load_audio, speech_regions
-from meeting_pipeline.claude import ClaudeError, ClaudeRunner, run_claude
-from meeting_pipeline.config import Config
+from meeting_pipeline.claude import ClaudeError, ClaudeRunner, cli_version, run_claude
+from meeting_pipeline.config import DEFAULT_CLAUDE_EFFORT, DEFAULT_CLAUDE_MODEL, Config
 from meeting_pipeline.files import read_json, write_json
 from meeting_pipeline.keychain import hf_token
 from meeting_pipeline.models import ModelError, Turn
@@ -57,18 +57,22 @@ class Components:
     # Where Claude's vocabulary suggestions go (None in tests: not written).
     suggestions_path: Path | None = None
     count_tokens: Callable[[str], int] | None = None
+    # Model, effort and `claude` version the Claude steps run with; recorded in note.json.
+    claude_info: dict[str, str] | None = None
 
 
 def default_components(config: Config) -> Components:
     """The real models and Claude, set up from config.json (model names, threads)."""
     token = hf_token()
+    model = config.claude_model or DEFAULT_CLAUDE_MODEL
     return Components(
         diarize=partial(models.diarize, token=token, threads=config.pipeline_threads),
         transcribe=partial(models.transcribe, model=config.whisper_model),
         vocabulary=load_vocabulary(),
-        claude=partial(run_claude, model=config.claude_model or None),
+        claude=partial(run_claude, model=model, effort=DEFAULT_CLAUDE_EFFORT),
         suggestions_path=SUGGESTIONS_FILE,
         count_tokens=whisper_token_counter(),
+        claude_info={"model": model, "effort": DEFAULT_CLAUDE_EFFORT, "cliVersion": cli_version()},
     )
 
 
@@ -158,7 +162,8 @@ def run_note(
         recording, segments, components, config, report=report
     )
     report(State.WRITING, "Zapisuji poznámku do Obsidianu")
-    return write_note(recording, lines, summary, config), claude_error
+    note = write_note(recording, lines, summary, config, claude=components.claude_info)
+    return note, claude_error
 
 
 def run_summary(

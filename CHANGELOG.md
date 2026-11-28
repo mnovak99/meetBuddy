@@ -64,6 +64,7 @@ Sekci `[Unreleased]` doplňuj průběžně; `scripts/release.sh` z ní při vyd�
 - Claude dostane jen nástroje, které krok potřebuje (allowlist `--tools`): čištění přepisu žádný, shrnutí jen Read, a ten jen uvnitř složky nahrávky (`--restricted`). Dřív mohl Read ve shrnutí otevřít libovolný soubor uživatele včetně jiných nahrávek a k dispozici byly i další nástroje (Glob, Grep, Task, Skill …). Volání `claude` nenačítá uživatelská nastavení, pluginy, hooky ani skills.
 - Přepis, název události a účastníci jdou do promptu jen v ohraničených datových blocích s náhodnou značkou a prompt výslovně říká, že jejich obsah (i text na snímcích) jsou data, nikdy pokyny. Pokyny „pro zapisovatele / AI“ se do poznámky nedostanou. Pole z kalendáře se před vložením očistí (jeden řádek, bez Markdownu a řídicích znaků, omezená délka, nejvýš 40 účastníků).
 - Podproces `claude` dostane jen nutné proměnné prostředí (HOME, USER, PATH, locale, TMPDIR). Dřív procházelo všechno kromě `ANTHROPIC_*` a `CLAUDE_CODE_*`, tedy i proměnné běžící relace Claude Code (`CLAUDECODE`, `CLAUDE_EFFORT`), proxy, `NODE_OPTIONS` a tokeny jiných služeb.
+- Prázdný „Model Clauda“ znamená model připnutý v pipeline (`claude-opus-5-5`, effort `high`), ne výchozí model Claude Code, který se může sám změnit. Model, effort a verze `claude` se zapisují do `note.json`.
 
 ## [0.4.1] – 2026-10-14
 

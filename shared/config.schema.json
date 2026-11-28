@@ -167,7 +167,7 @@
       "default": ""
     },
     "claudeModel": {
-      "description": "Model alias for `claude --model` (sonnet, opus, haiku …). Empty = Claude Code's default.",
+      "description": "Model alias or name for `claude --model` (sonnet, opus, haiku, claude-…). Empty = the model pinned in the pipeline (claude-opus-5-5, effort high), never the default of the user's Claude Code settings.",
       "type": "string",
       "default": ""
     },

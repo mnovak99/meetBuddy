@@ -330,3 +330,11 @@ def test_vocabulary_suggestions_reach_the_queue(
     assert [(s["term"], s["heardAs"], s["source"]) for s in suggestions] == [
         ("Grafana", ["grafána"], "recording")
     ]
+
+
+def test_model_effort_and_cli_version_are_recorded(recording: Recording, vault: Path) -> None:
+    info = {"model": "claude-opus-5-5", "effort": "high", "cliVersion": "2.1.325 (Claude Code)"}
+    process(recording, components(claude_info=info), config(vault))
+
+    result = json.loads((recording.folder / "note.json").read_text(encoding="utf-8"))
+    assert result["claude"] == info

@@ -23,7 +23,7 @@ struct AISettingsTab: View {
     ]
 
     private static let claudePresets = [
-        PresetPicker.Preset(label: "Výchozí Claude Code", value: ""),
+        PresetPicker.Preset(label: "Výchozí (claude-opus-5-5)", value: ""),
         PresetPicker.Preset(label: "sonnet", value: "sonnet"),
         PresetPicker.Preset(label: "opus", value: "opus"),
         PresetPicker.Preset(label: "haiku", value: "haiku"),

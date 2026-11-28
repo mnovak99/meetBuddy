@@ -199,6 +199,7 @@ def test_default_components_follow_the_config(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(stages, "hf_token", lambda: "hf_token")
     monkeypatch.setattr(stages, "load_vocabulary", lambda: [])
     monkeypatch.setattr(stages, "whisper_token_counter", lambda: len)
+    monkeypatch.setattr(stages, "cli_version", lambda: "2.1.325 (Claude Code)")
 
     def diarize(samples, token, *, threads):
         seen.update(token=token, threads=threads)
@@ -208,8 +209,8 @@ def test_default_components_follow_the_config(monkeypatch: pytest.MonkeyPatch) -
         seen.update(whisper=model)
         return "cs", []
 
-    def run_claude(prompt, schema, *, cwd, allowed_tools=(), model=None):
-        seen.update(claude=model)
+    def run_claude(prompt, schema, *, cwd, allowed_tools=(), model=None, effort=None):
+        seen.update(claude=model, effort=effort)
         return {}
 
     monkeypatch.setattr(stages.models, "diarize", diarize)
@@ -229,7 +230,16 @@ def test_default_components_follow_the_config(monkeypatch: pytest.MonkeyPatch) -
         "threads": 2,
         "whisper": "mlx-community/whisper-small",
         "claude": "haiku",
+        "effort": "high",
     }
+    assert parts.claude_info == {
+        "model": "haiku", "effort": "high", "cliVersion": "2.1.325 (Claude Code)"
+    }  # fmt: skip
+
+    # No model in config.json: the pinned default, not Claude Code's own default.
+    pinned = stages.default_components(Config())
+    pinned.claude("prompt", {}, cwd=Path("."))
+    assert seen["claude"] == "claude-opus-5-5"
 
 
 def test_unexpected_error_is_reported_as_failed(recording_dir: Path, fakes, monkeypatch) -> None:

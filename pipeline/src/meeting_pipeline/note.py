@@ -57,9 +57,15 @@ class NoteResult:
 
 
 def write_note(
-    recording: Recording, lines: list[Line], summary: dict[str, Any] | None, config: Config
+    recording: Recording,
+    lines: list[Line],
+    summary: dict[str, Any] | None,
+    config: Config,
+    *,
+    claude: dict[str, str] | None = None,
 ) -> NoteResult:
-    """`summary=None`: Claude was not available, the note has the transcript only."""
+    """`summary=None`: Claude was not available, the note has the transcript only.
+    `claude`: model, effort and CLI version of the Claude steps, kept in note.json."""
     if not config.obsidian_vault_path:
         raise NoteError("obsidianVaultPath is not set in config.json")
     vault = Path(config.obsidian_vault_path).expanduser()
@@ -85,10 +91,10 @@ def write_note(
         append_tasks(notes / TASKS_NOTE, summary["my_tasks"], note_path.stem)
 
     result = NoteResult(path=note_path, selected_frames=frames, status=status)
-    write_json(
-        recording.folder / NOTE_RESULT_FILE,
-        {"notePath": str(note_path), "selectedFrames": frames, "status": status},
-    )
+    info: dict[str, Any] = {"notePath": str(note_path), "selectedFrames": frames, "status": status}
+    if claude:
+        info["claude"] = claude
+    write_json(recording.folder / NOTE_RESULT_FILE, info)
     return result
 
 

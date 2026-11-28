@@ -69,15 +69,28 @@ def test_command_uses_the_model_and_strict_mcp_config(popen, tmp_path: Path) -> 
     assert kwargs["cwd"] == tmp_path
 
 
-def test_no_model_flag_without_a_model(popen, tmp_path: Path) -> None:
+def test_pinned_model_and_effort_without_a_model(popen, tmp_path: Path) -> None:
     calls, answers = popen
     answers.append(answer({}))
 
     run_claude("prompt", {}, cwd=tmp_path, allowed_tools=())
 
     command = calls[0][0]
-    assert "--model" not in command
+    # Never Claude Code's own default: the pinned model and effort are always passed.
+    assert command[command.index("--model") + 1] == "claude-opus-5-5"
+    assert command[command.index("--effort") + 1] == "high"
     assert command[command.index("--tools") + 1] == ""  # no tools at all
+
+
+def test_explicit_effort_is_passed(popen, tmp_path: Path) -> None:
+    calls, answers = popen
+    answers.append(answer({}))
+
+    run_claude("prompt", {}, cwd=tmp_path, model="haiku", effort="low")
+
+    command = calls[0][0]
+    assert command[command.index("--model") + 1] == "haiku"
+    assert command[command.index("--effort") + 1] == "low"
 
 
 def test_only_allowlisted_variables_reach_claude(
