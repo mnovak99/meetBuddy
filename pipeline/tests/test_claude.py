@@ -52,7 +52,9 @@ def test_command_uses_the_model_and_strict_mcp_config(popen, tmp_path: Path) -> 
     calls, answers = popen
     answers.append(answer({"ok": True}))
 
-    result = run_claude("prompt", {"type": "object"}, cwd=tmp_path, model="sonnet")
+    result = run_claude(
+        "prompt", {"type": "object"}, cwd=tmp_path, model="sonnet", allowed_tools=("Read",)
+    )
 
     assert result == {"ok": True}
     command, kwargs = calls[0]
@@ -60,7 +62,10 @@ def test_command_uses_the_model_and_strict_mcp_config(popen, tmp_path: Path) -> 
     assert command[command.index("--model") + 1] == "sonnet"
     assert "--strict-mcp-config" in command
     assert "--no-session-persistence" in command
-    assert command[command.index("--allowedTools") + 1] == "Read"
+    assert command[command.index("--tools") + 1] == "Read"  # an allowlist, not a denylist
+    assert "--restricted" in command  # file tools stay inside cwd (the recording folder)
+    assert "--disable-slash-commands" in command
+    assert "--allowedTools" not in command and "--disallowedTools" not in command
     assert kwargs["cwd"] == tmp_path
 
 
@@ -72,7 +77,7 @@ def test_no_model_flag_without_a_model(popen, tmp_path: Path) -> None:
 
     command = calls[0][0]
     assert "--model" not in command
-    assert "--allowedTools" not in command
+    assert command[command.index("--tools") + 1] == ""  # no tools at all
 
 
 def test_api_keys_and_backends_are_stripped_from_the_environment(

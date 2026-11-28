@@ -61,6 +61,7 @@ Sekci `[Unreleased]` doplňuj průběžně; `scripts/release.sh` z ní při vyd�
 
 ### Bezpečnost
 - Poznámka v Obsidianu nic nestahuje ani nevkládá: text od Clauda i ze vstupu (přepis, jména, název události) se před zápisem neutralizuje. URL jsou jako `kód`, obrázky, HTML, embedy `![[…]]` a skryté komentáře se zobrazí jako obyčejný text. Dlouhý název události se zkrátí (dřív zápis poznámky spadl na příliš dlouhém názvu souboru).
+- Claude dostane jen nástroje, které krok potřebuje (allowlist `--tools`): čištění přepisu žádný, shrnutí jen Read, a ten jen uvnitř složky nahrávky (`--restricted`). Dřív mohl Read ve shrnutí otevřít libovolný soubor uživatele včetně jiných nahrávek a k dispozici byly i další nástroje (Glob, Grep, Task, Skill …). Volání `claude` nenačítá uživatelská nastavení, pluginy, hooky ani skills.
 
 ## [0.4.1] – 2026-10-14
 

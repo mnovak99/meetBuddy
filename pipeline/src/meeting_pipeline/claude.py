@@ -5,8 +5,14 @@
   API access, a proxy, Bedrock or Vertex.
 - Structured output: `--json-schema` makes Claude answer with JSON matching the schema; it comes
   back in the `structured_output` field of `--output-format json`.
-- Only the Read tool is allowed, with the recording folder as working directory (to look at
-  frames). `--strict-mcp-config` keeps the user's own MCP servers from starting for every call.
+- Tools are an allowlist (`--tools`): the caller names the only tools Claude gets, none at all
+  for the cleanup and Read for the summary (to look at the frames). Without the list Claude Code
+  would offer its whole default set (Glob, Grep, Task, Skill, …), a denylist only removes some.
+- `--restricted` confines the file tools to the working directory, the recording folder: Read
+  cannot open other recordings or any other file of the user, even if a transcript asks for it
+  (prompt injection). It also ignores the user's and project's settings files (their permission
+  rules, hooks and plugins); `--disable-slash-commands` drops skills and commands and
+  `--strict-mcp-config` keeps the user's own MCP servers from starting for every call.
 - The running child process is remembered, so the SIGTERM handler of the CLI can stop it
   (`terminate_child`) instead of leaving an orphaned `claude` behind.
 """
@@ -24,7 +30,6 @@ from typing import Any
 log = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 15 * 60
-DISALLOWED_TOOLS = ("Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch")
 STRIPPED_ENV_PREFIXES = ("ANTHROPIC_", "CLAUDE_CODE_")
 
 # The `claude` process of the current call, for terminate_child(). RLock: the SIGTERM handler
@@ -56,13 +61,15 @@ def run_claude(
     schema: dict[str, Any],
     *,
     cwd: Path,
-    allowed_tools: Sequence[str] = ("Read",),
+    allowed_tools: Sequence[str] = (),
     attempts: int = 2,
     model: str | None = None,
 ) -> dict[str, Any]:
     """Run one prompt and return the structured output. Retries once on a failed answer.
 
-    `model` is an alias for `claude --model` (sonnet, opus, haiku …); None = Claude Code's default.
+    `allowed_tools`: the only tools Claude may use (built-in names, e.g. ("Read",)); none by
+    default. `model` is an alias for `claude --model` (sonnet, opus, haiku …); None = Claude
+    Code's default.
     """
     command = [
         claude_path(),
@@ -71,11 +78,12 @@ def run_claude(
         "--json-schema", json.dumps(schema),
         "--no-session-persistence",
         "--strict-mcp-config",
-        # Claude only reads: never runs commands, edits files or goes to the web.
-        "--disallowedTools", ",".join(DISALLOWED_TOOLS),
+        # The complete tool list ("" = no tools): never commands, edits or the web.
+        "--tools", ",".join(allowed_tools),
+        # File tools only inside cwd; the user's settings files are not loaded.
+        "--restricted",
+        "--disable-slash-commands",
     ]  # fmt: skip
-    if allowed_tools:
-        command += ["--allowedTools", ",".join(allowed_tools)]
     if model:
         command += ["--model", model]
     env = claude_env()
