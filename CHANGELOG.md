@@ -59,6 +59,9 @@ Sekci `[Unreleased]` doplňuj průběžně; `scripts/release.sh` z ní při vyd�
 ### Odstraněno
 - Tlačítko pro vydání na GitHubu a self-hosted runner: u veřejného repa by cizí kód mohl běžet na Macu.
 
+### Bezpečnost
+- Poznámka v Obsidianu nic nestahuje ani nevkládá: text od Clauda i ze vstupu (přepis, jména, název události) se před zápisem neutralizuje. URL jsou jako `kód`, obrázky, HTML, embedy `![[…]]` a skryté komentáře se zobrazí jako obyčejný text. Dlouhý název události se zkrátí (dřív zápis poznámky spadl na příliš dlouhém názvu souboru).
+
 ## [0.4.1] – 2026-10-14
 
 ### Přidáno

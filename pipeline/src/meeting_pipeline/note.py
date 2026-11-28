@@ -5,6 +5,11 @@
 <notesFolder>/Moje úkoly.md (`notesFolder` in config.json, "Meetings" by default).
 Only core Markdown, callouts and wiki-links: no Obsidian plugins needed.
 
+Every string from Claude or from the recording (transcript lines, speaker names, the calendar
+title) goes through sanitize.md_inline before it is written: a note must never make Obsidian
+download, embed or hide anything (see sanitize.py). Only the pipeline's own frame embeds
+(`![[attachments/…]]`) stay live.
+
 The note is first written with `status: processing`; `finish_note` sets the final status once
 status.json says the run is over. A run stopped in between leaves a note that the next run
 replaces, instead of a second copy "… (2).md" next to it.
@@ -22,6 +27,7 @@ from typing import Any
 from meeting_pipeline.config import Config
 from meeting_pipeline.files import write_json, write_text
 from meeting_pipeline.recording import Recording
+from meeting_pipeline.sanitize import NAME_LIMIT, TITLE_LIMIT, clean_field, md_inline, md_lines
 from meeting_pipeline.summarize import SOURCE_NAMES, Line, started_at
 
 log = logging.getLogger(__name__)
@@ -101,7 +107,9 @@ def finish_note(note: NoteResult) -> None:
 
 
 def clean_title(title: str) -> str:
-    """Strip characters invalid in file names or special in Obsidian links."""
+    """Strip characters invalid in file names or special in Obsidian links; one line of at most
+    TITLE_LIMIT characters (a long calendar title would exceed the file name limit)."""
+    title = clean_field(title, TITLE_LIMIT)
     return re.sub(r"\s+", " ", INVALID_FILE_CHARS.sub(" ", title)).strip(" .")
 
 
@@ -117,7 +125,8 @@ def render(
     meta = recording.meta
     start = started_at(recording)
     end = datetime.fromisoformat(meta["endedAt"]) if meta.get("endedAt") else None
-    participants = list(dict.fromkeys([config.user_name] + [line.speaker for line in lines]))
+    names = [config.user_name] + [line.speaker for line in lines]
+    participants = list(dict.fromkeys(clean_field(name, NAME_LIMIT) for name in names))
     languages = sorted({line.language for line in lines})
 
     out: list[str] = [
@@ -132,14 +141,14 @@ def render(
         "tags: [meeting]",
         f"status: {status}",
         "---",
-        f"# {title or f'Meeting {start:%-d. %-m. %Y %H:%M}'}",
+        f"# {md_inline(title) or f'Meeting {start:%-d. %-m. %Y %H:%M}'}",
         "",
     ]
 
     if summary:
         out += ["> [!summary] Shrnutí", *_quote(summary["summary"]), ""]
-        _section(out, "Klíčové body", [f"- {point}" for point in summary["key_points"]])
-        _section(out, "Rozhodnutí", [f"- {item}" for item in summary["decisions"]])
+        _section(out, "Klíčové body", [f"- {md_inline(point)}" for point in summary["key_points"]])
+        _section(out, "Rozhodnutí", [f"- {md_inline(item)}" for item in summary["decisions"]])
         _section(
             out, "Moje úkoly", [f"- [ ] {_task(t['task'], t['due'])}" for t in summary["my_tasks"]]
         )
@@ -147,27 +156,34 @@ def render(
             out,
             "Úkoly ostatních",
             [
-                f"- [ ] **{t['person']}**: {_task(t['task'], t['due'])}"
+                f"- [ ] **{md_inline(t['person'])}**: {_task(t['task'], t['due'])}"
                 for t in summary["others_tasks"]
             ],
         )
-        _section(out, "Otevřené otázky", [f"- {q}" for q in summary["open_questions"]])
+        _section(out, "Otevřené otázky", [f"- {md_inline(q)}" for q in summary["open_questions"]])
         _section(
             out,
             "Kde padlo moje jméno",
-            [f"- [{m['time']}] {m['context']}" for m in summary["name_mentions"]],
+            [
+                f"- [{md_inline(m['time'])}] {md_inline(m['context'])}"
+                for m in summary["name_mentions"]
+            ],
         )
         shared: list[str] = []
         for item in summary["shared_content"]:
             image = f"attachments/{stamp}/{Path(item['frame']).name}"
             shared += [
-                f"### {item['time']} – {item['title']}",
-                f"![[{image}]]",
-                item["description"],
+                f"### {md_inline(item['time'])} – {md_inline(item['title'])}",
+                f"![[{image}]]",  # the pipeline's own embed: frame names are checked in summarize
+                md_inline(item["description"]),
                 "",
             ]
         _section(out, "Sdílený obsah", shared[:-1] if shared else [])
-        _section(out, "Časová osa", [f"- {t['time']} {t['topic']}" for t in summary["timeline"]])
+        _section(
+            out,
+            "Časová osa",
+            [f"- {md_inline(t['time'])} {md_inline(t['topic'])}" for t in summary["timeline"]],
+        )
     else:
         out += [
             "> [!warning] Shrnutí zatím chybí",
@@ -180,7 +196,7 @@ def render(
         for index, line in enumerate(lines):
             if index:
                 out.append(">")
-            out.append(f"> **[{line.time}] {line.speaker}:** {line.text}")
+            out.append(f"> **[{line.time}] {md_inline(line.speaker)}:** {md_inline(line.text)}")
     while out and out[-1] == "":
         out.pop()
     return "\n".join(out) + "\n"
@@ -210,11 +226,11 @@ def _task_key(line: str) -> tuple[str, str]:
 
 
 def _task(task: str, due: str | None) -> str:
-    return f"{task} ({due})" if due else task
+    return f"{md_inline(task)} ({md_inline(due)})" if due else md_inline(task)
 
 
 def _quote(text: str) -> list[str]:
-    return [f"> {line}" for line in text.strip().splitlines()]
+    return [f"> {line}" for line in md_lines(text)]
 
 
 def _section(out: list[str], heading: str, body: list[str]) -> None:
