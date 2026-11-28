@@ -30,7 +30,7 @@ description: Use when working on the Python pipeline in pipeline/ (transcription
 
 ## Claude step
 - Call: `claude -p --output-format json --json-schema … --no-session-persistence --strict-mcp-config --tools <list> --restricted --disable-slash-commands [--model <claudeModel>]`, prompt on stdin, working directory = the recording folder. `--tools` is an allowlist: `""` (no tools) for the cleanup, `Read` for the summary (so Claude can Read `frames/*.jpg`). `--restricted` keeps file tools inside the recording folder and ignores the user's settings files; `--strict-mcp-config` keeps the user's MCP servers from starting for every call. Never go back to `--allowedTools Read`: it lets Read open any file of the user.
-- Remove every `ANTHROPIC_*` and `CLAUDE_CODE_*` variable from the subprocess env, so usage goes through the user's subscription (no API key, proxy, Bedrock or Vertex).
+- The subprocess env is an allowlist (`claude.ENV_ALLOWLIST`: HOME, USER, LOGNAME, PATH, SHELL, LANG, LC_*, TMPDIR), enough for the Keychain login. No `ANTHROPIC_*` / `CLAUDE_CODE_*` (usage goes through the user's subscription: no API key, proxy, Bedrock or Vertex), no variables of a Claude Code session (`CLAUDECODE`, `CLAUDE_EFFORT`), proxies or other tokens.
 - Check the answers: a name for the label `USER` or a blank name is ignored, only frames that exist on disk are offered to Claude and kept in the note.
 - Prompts live in `pipeline/prompts/*.md` with placeholders. Inputs: transcript with timestamps and speakers, calendar participants, full vocabulary, list of key frames with timestamps.
 - Ask for strict JSON output, validate it, retry once on invalid JSON.

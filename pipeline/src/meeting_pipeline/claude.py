@@ -1,8 +1,11 @@
 """Calls Claude Code headless (`claude -p`) with the user's subscription.
 
-- No API key and no other backend: every `ANTHROPIC_*` and `CLAUDE_CODE_*` variable is removed
-  from the environment, so usage goes through the logged-in Claude account, never through paid
-  API access, a proxy, Bedrock or Vertex.
+- Only an allowlist of environment variables reaches `claude` (ENV_ALLOWLIST: home, user,
+  PATH, locale, temp folder). That is all Claude Code needs to find the login in the Keychain.
+  Everything else stays out: API keys and backend switches (`ANTHROPIC_*`, `CLAUDE_CODE_*`, so
+  usage always goes through the logged-in Claude account, never paid API access, a proxy,
+  Bedrock or Vertex), variables of a Claude Code session the pipeline was started from
+  (`CLAUDECODE`, `CLAUDE_EFFORT` …), proxies, `NODE_OPTIONS` and tokens of other services.
 - Structured output: `--json-schema` makes Claude answer with JSON matching the schema; it comes
   back in the `structured_output` field of `--output-format json`.
 - Tools are an allowlist (`--tools`): the caller names the only tools Claude gets, none at all
@@ -30,7 +33,7 @@ from typing import Any
 log = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 15 * 60
-STRIPPED_ENV_PREFIXES = ("ANTHROPIC_", "CLAUDE_CODE_")
+ENV_ALLOWLIST = ("HOME", "USER", "LOGNAME", "PATH", "SHELL", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR")
 
 # The `claude` process of the current call, for terminate_child(). RLock: the SIGTERM handler
 # runs in the same thread and may interrupt a section that already holds the lock.
@@ -50,10 +53,8 @@ def claude_path() -> str:
 
 
 def claude_env() -> dict[str, str]:
-    """The environment for `claude`: without API keys and backend overrides."""
-    return {
-        key: value for key, value in os.environ.items() if not key.startswith(STRIPPED_ENV_PREFIXES)
-    }
+    """The environment for `claude`: only the allowlisted variables (see the module docstring)."""
+    return {key: os.environ[key] for key in ENV_ALLOWLIST if key in os.environ}
 
 
 def run_claude(

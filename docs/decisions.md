@@ -204,9 +204,11 @@ through `stages.default_components(config)`.
 - When only the summary call fails, the cleaned lines (names, corrections) are kept for the
   `needs_summary` note. Only frames that exist on disk are offered to Claude and copied: after
   `done` the app trashes the unselected ones without rewriting meta.json.
-- Claude calls: every `ANTHROPIC_*` / `CLAUDE_CODE_*` variable is stripped (not just the API
-  key), `--strict-mcp-config` keeps the user's MCP servers from starting for each call and
-  `--model` comes from `claudeModel`. Answers are checked: a name for the label USER or a blank
+- Claude calls: only an allowlist of environment variables is passed (HOME, USER, PATH, locale,
+  TMPDIR), so no `ANTHROPIC_*` / `CLAUDE_CODE_*` or other tokens; tools are an allowlist
+  (`--tools`: none for the cleanup, Read for the summary) confined to the recording folder
+  (`--restricted`), `--strict-mcp-config` keeps the user's MCP servers from starting for each call
+  and `--model` comes from `claudeModel`. Answers are checked: a name for the label USER or a blank
   name is ignored, a non-object JSON answer counts as a failed attempt.
 - vocabulary-suggestions.json: the read-modify-write runs under an advisory `flock` on
   `vocabulary-suggestions.json.lock`, so a pipeline started by hand cannot race the app's run.

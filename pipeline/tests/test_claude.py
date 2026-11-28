@@ -80,22 +80,31 @@ def test_no_model_flag_without_a_model(popen, tmp_path: Path) -> None:
     assert command[command.index("--tools") + 1] == ""  # no tools at all
 
 
-def test_api_keys_and_backends_are_stripped_from_the_environment(
+def test_only_allowlisted_variables_reach_claude(
     popen, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "secret")
-    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://proxy")
-    monkeypatch.setenv("CLAUDE_CODE_USE_BEDROCK", "1")
-    monkeypatch.setenv("HF_TOKEN", "keep")
+    for key, value in {
+        "ANTHROPIC_API_KEY": "secret",
+        "ANTHROPIC_BASE_URL": "http://proxy",
+        "CLAUDE_CODE_USE_BEDROCK": "1",
+        "CLAUDECODE": "1",
+        "CLAUDE_EFFORT": "max",
+        "HTTPS_PROXY": "http://proxy",
+        "NODE_OPTIONS": "--require x",
+        "HF_TOKEN": "secret",
+        "LANG": "cs_CZ.UTF-8",
+    }.items():
+        monkeypatch.setenv(key, value)
     calls, answers = popen
     answers.append(answer({}))
 
     run_claude("prompt", {}, cwd=tmp_path)
 
     env = calls[0][1]["env"]
-    assert not [key for key in env if key.startswith(("ANTHROPIC_", "CLAUDE_CODE_"))]
-    assert env["HF_TOKEN"] == "keep"
+    assert set(env) <= set(claude.ENV_ALLOWLIST)
     assert env["PATH"] == os.environ["PATH"]
+    assert env["HOME"] == os.environ["HOME"]
+    assert env["LANG"] == "cs_CZ.UTF-8"
 
 
 def test_non_object_answers_are_retried_then_reported(popen, tmp_path: Path) -> None:
