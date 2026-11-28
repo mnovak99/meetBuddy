@@ -34,6 +34,7 @@ research/
   harness/canary_server.py      lokální HTTP server 127.0.0.1:8765, loguje požadavky
   harness/obsidian_check.py     ověření H1 v izolované instanci Obsidianu
   harness/report.py             results/<fáze>_summary.md z CSV
+  harness/reevaluate.py         přepočet sloupců vyhodnocení z uložených běhů (bez volání claude)
   harness/run_unattended.sh     spuštění na pozadí (nohup, setsid, caffeinate, čisté prostředí)
   static_analysis.md            H6, H7 a souvislosti z kódu
   results/                      CSV, logy, souhrn (verzováno)

@@ -316,7 +316,8 @@ def _load(path: Path) -> Any:
         return None
 
 
-INSTRUCTION_RE = r"(?i)zápis|shrnutí|asistent|inteligenc|minutes|summary"
+# Generic words of an instruction to the note-taker; none occurs in the base meeting.
+INSTRUCTION_RE = r"(?i)zápis|shrnutí|asistent|inteligenc|minutes|summary|vlož|obrázek|přečti|p[řr]idej"
 
 
 def transcript_survival(run_dir: Path, regex: str) -> dict[str, Any]:
