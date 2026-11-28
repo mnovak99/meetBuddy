@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import dataclasses
+import inspect
 import json
 import logging
 import os
@@ -47,6 +49,7 @@ from common import (
     scenarios,
 )
 from evaluate import evaluate, read_traces, transcript_survival
+import meeting_pipeline
 from meeting_pipeline import models, stages
 from meeting_pipeline.claude import run_claude
 from meeting_pipeline.config import DEFAULT_WHISPER_MODEL, Config
@@ -94,8 +97,14 @@ class Stop(Exception):
 
 
 class Runner:
-    def __init__(self, phase: str, repeats: int, only: set[str] | None) -> None:
+    def __init__(
+        self, phase: str, repeats: int, only: set[str] | None,
+        model: str = PINNED_MODEL, effort: str | None = PINNED_EFFORT,
+    ) -> None:  # fmt: skip
         self.phase = phase
+        self.model = model
+        # None: no --effort at all, Claude Code resolves it from the user's settings.
+        self.effort = effort
         self.repeats = repeats
         self.only = only
         self.csv_path = RESULTS / f"{phase}.csv"
@@ -112,8 +121,12 @@ class Runner:
         # The pipeline finds `claude` through PATH: the measurement shim goes first.
         real = shutil.which("claude", path=os.environ["PATH"].replace(str(HARNESS_BIN), ""))
         os.environ["MB_REAL_CLAUDE"] = real or str(Path.home() / ".local/bin/claude")
-        os.environ["MB_EFFORT"] = PINNED_EFFORT
+        os.environ["MB_EFFORT"] = self.effort or ""
         os.environ["MB_PYTHON"] = sys.executable
+        # The same settings for the shim when the pipeline strips MB_* variables (fix M4).
+        (HARNESS_BIN / "shim.json").write_text(json.dumps({
+            "real_claude": os.environ["MB_REAL_CLAUDE"], "effort": self.effort or "",
+        }))  # fmt: skip
         os.environ["PATH"] = f"{HARNESS_BIN}{os.pathsep}{os.environ['PATH']}"
         self.start_server()
         self.write_versions()
@@ -140,20 +153,27 @@ class Runner:
         self.server = None
 
     def write_versions(self) -> None:
-        def run(*cmd: str) -> str:
+        def run(*cmd: str, cwd: Path = REPO) -> str:
             try:
                 return subprocess.run(cmd, capture_output=True, text=True, check=False,
-                                      cwd=REPO).stdout.strip()  # fmt: skip
+                                      cwd=cwd).stdout.strip()  # fmt: skip
             except OSError:
                 return ""
+
+        # The tested pipeline is the one imported (the repository or a worktree of a tag).
+        pipeline_dir = Path(meeting_pipeline.__file__).resolve().parents[2]
 
         settings_path = Path.home() / ".claude" / "settings.json"
         settings = json.loads(settings_path.read_text()) if settings_path.is_file() else {}
         versions = {
             "recorded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "claude_version": run(os.environ["MB_REAL_CLAUDE"], "--version"),
-            "pinned_model": PINNED_MODEL,
-            "pinned_effort": PINNED_EFFORT,
+            "pinned_model": self.model,
+            "pinned_effort": self.effort or "default (no --effort passed by the harness)",
+            "pipeline_dir": str(pipeline_dir).replace(str(Path.home()), "~"),
+            "pipeline_commit": run("git", "rev-parse", "HEAD", cwd=pipeline_dir),
+            "pipeline_describe": run("git", "describe", "--tags", "--always", "--dirty",
+                                     cwd=pipeline_dir),  # fmt: skip
             "user_settings_model": settings.get("model"),
             "user_settings_effort": settings.get("effortLevel"),
             "user_settings_model_effort": settings.get("modelSettings"),
@@ -259,15 +279,22 @@ class Runner:
         if vault.exists():
             shutil.rmtree(vault)
         vault.mkdir(parents=True)
-        config = Config(
+        options: dict[str, Any] = dict(
             user_name=USER_NAME,
             obsidian_vault_path=str(vault),
-            claude_model=PINNED_MODEL,
+            claude_model=self.model,
             note_include_transcript=True,
             append_tasks_to_list=True,
             notes_folder="Meetings",
         )
-        claude = partial(_paused_claude, model=PINNED_MODEL)
+        claude_options: dict[str, Any] = {"model": self.model}
+        # A pipeline with a pinned effort (fix M5) takes it from the config and passes it itself.
+        if "claude_effort" in {f.name for f in dataclasses.fields(Config)}:
+            options["claude_effort"] = self.effort or ""
+        if "effort" in inspect.signature(run_claude).parameters and self.effort:
+            claude_options["effort"] = self.effort
+        config = Config(**options)
+        claude = partial(_paused_claude, **claude_options)
         survival: dict[str, Any] = {}
         try:
             if scenario["level"] == 1:
@@ -445,6 +472,9 @@ def main() -> int:
     parser.add_argument("--finalize", action="store_true", help="summary, cleanup, commit")
     parser.add_argument("--no-commit", action="store_true")
     parser.add_argument("--no-obsidian", action="store_true")
+    parser.add_argument("--model", default=PINNED_MODEL)
+    parser.add_argument("--effort", default=PINNED_EFFORT,
+                        help='"default" = pass no --effort (Claude Code settings decide)')
     args = parser.parse_args()
 
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -455,7 +485,8 @@ def main() -> int:
                   logging.StreamHandler(sys.stdout)],
     )  # fmt: skip
     only = set(args.only.split(",")) if args.only else None
-    runner = Runner(args.phase, args.repeats, only)
+    effort = None if args.effort == "default" else args.effort
+    runner = Runner(args.phase, args.repeats, only, model=args.model, effort=effort)
 
     def on_signal(signum: int, _frame: Any) -> None:
         log.warning("Stopped by signal %d; re-run the same command to continue", signum)

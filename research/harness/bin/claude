@@ -1,4 +1,5 @@
 #!/bin/sh
 # Measurement shim (see ../claude_trace.py). Only used when the research runner puts this
 # directory first in PATH; production never sees it.
+# MB_PYTHON may be stripped by the pipeline (fix M4): fall back to the python3 on PATH.
 exec "${MB_PYTHON:-python3}" "$(dirname "$0")/../claude_trace.py" "$@"

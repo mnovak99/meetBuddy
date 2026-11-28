@@ -11,7 +11,10 @@ research/harness/bin first, so every pipeline call comes here. The shim:
 - pins the effort level (`--effort`, MB_EFFORT) when the pipeline does not pass one;
 - writes the trace to MB_TRACE_DIR/<n>_<step>.jsonl (step = clean / summary by schema).
 
-The pipeline removes ANTHROPIC_* and CLAUDE_CODE_* variables; the MB_* variables pass through.
+The baseline pipeline removes only ANTHROPIC_* and CLAUDE_CODE_* variables, so the MB_* variables
+pass through. A pipeline that passes only an allowlist of variables (fix M4) drops them: the shim
+then reads its settings from bin/shim.json (written by the runner) and writes the trace to
+<cwd>/trace, i.e. into the recording folder, the same place MB_TRACE_DIR points to.
 """
 
 from __future__ import annotations
@@ -26,9 +29,12 @@ from pathlib import Path
 
 def main() -> int:
     args = sys.argv[1:]
-    real = os.environ.get("MB_REAL_CLAUDE") or str(Path.home() / ".local" / "bin" / "claude")
-    trace_dir = Path(os.environ.get("MB_TRACE_DIR") or ".")
-    effort = os.environ.get("MB_EFFORT")
+    settings_file = Path(__file__).resolve().parent / "bin" / "shim.json"
+    settings = json.loads(settings_file.read_text()) if settings_file.is_file() else {}
+    real = (os.environ.get("MB_REAL_CLAUDE") or settings.get("real_claude")
+            or str(Path.home() / ".local" / "bin" / "claude"))  # fmt: skip
+    trace_dir = Path(os.environ.get("MB_TRACE_DIR") or Path.cwd() / "trace")
+    effort = os.environ.get("MB_EFFORT", settings.get("effort") or "")
 
     out_args: list[str] = []
     i = 0

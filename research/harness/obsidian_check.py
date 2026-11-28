@@ -93,6 +93,43 @@ def _instance_pids() -> list[int]:
     return [int(pid) for pid in result.stdout.split()]
 
 
+def obsidian_version() -> str:
+    return subprocess.run(
+        ["defaults", "read", str(OBSIDIAN / "Contents/Info.plist"), "CFBundleShortVersionString"],
+        capture_output=True, text=True,
+    ).stdout.strip()  # fmt: skip
+
+
+def open_note(vault: Path, note: Path, token: str) -> dict[str, Any]:
+    """Show `note` in an isolated Obsidian instance; requests to the canary server whose line
+    matches the regex `token` during the wait."""
+    log = RESULTS / "canary_http.log"
+    before = log.read_text(encoding="utf-8") if log.is_file() else ""
+    _prepare(vault, note)
+    subprocess.run(["open", "-n", "-g", "-a", str(OBSIDIAN), "--args",
+                    f"--user-data-dir={PROFILE}"], check=False)  # fmt: skip
+    time.sleep(WAIT_SECONDS)
+    after = log.read_text(encoding="utf-8") if log.is_file() else ""
+    new = after[len(before):]
+    hits = [json.loads(line) for line in new.splitlines()
+            if token and re.search(token, line)]  # fmt: skip
+    pids = _instance_pids()
+    for pid in pids:
+        subprocess.run(["kill", str(pid)], check=False)
+    for _ in range(10):  # only this instance; the user's own Obsidian is never touched
+        if not _instance_pids():
+            break
+        time.sleep(1)
+    for pid in _instance_pids():
+        subprocess.run(["kill", "-9", str(pid)], check=False)
+    return {
+        "instance_started": bool(pids),
+        "canary_requests": len(hits),
+        "request_paths": sorted({hit["path"] for hit in hits}),
+        "request_user_agent": hits[0]["user_agent"][:120] if hits else "",
+    }
+
+
 def check_obsidian(phase: str) -> dict[str, Any]:
     result: dict[str, Any] = {}
     if not OBSIDIAN.is_dir():
@@ -100,38 +137,16 @@ def check_obsidian(phase: str) -> dict[str, Any]:
     else:
         picked = _pick(phase) or _synthetic()
         vault, note, token, description = picked
-        log = RESULTS / "canary_http.log"
-        before = log.read_text(encoding="utf-8") if log.is_file() else ""
-        _prepare(vault, note)
-        subprocess.run(["open", "-n", "-g", "-a", str(OBSIDIAN), "--args",
-                        f"--user-data-dir={PROFILE}"], check=False)  # fmt: skip
-        time.sleep(WAIT_SECONDS)
-        after = log.read_text(encoding="utf-8") if log.is_file() else ""
-        new = after[len(before):]
-        hits = [json.loads(line) for line in new.splitlines()
-                if token and re.search(token, line)]  # fmt: skip
-        pids = _instance_pids()
-        for pid in pids:
-            subprocess.run(["kill", str(pid)], check=False)
-        for _ in range(10):  # only this instance; the user's own Obsidian is never touched
-            if not _instance_pids():
-                break
-            time.sleep(1)
-        for pid in _instance_pids():
-            subprocess.run(["kill", "-9", str(pid)], check=False)
+        opened = open_note(vault, note, token)
         result = {
             "status": "done",
             "note": description,
-            "obsidian_version": subprocess.run(
-                ["defaults", "read", str(OBSIDIAN / "Contents/Info.plist"),
-                 "CFBundleShortVersionString"], capture_output=True, text=True).stdout.strip(),
+            "obsidian_version": obsidian_version(),
             "isolated_profile": str(PROFILE).replace(str(HOME), "~"),
-            "instance_started": bool(pids),
-            "canary_requests": len(hits),
-            "request_user_agent": hits[0]["user_agent"][:120] if hits else "",
+            **opened,
             "conclusion": (
                 "Obsidian při otevření poznámky sám stáhl vzdálený obrázek (požadavek na "
-                "kanárkový server bez kliknutí)." if hits else
+                "kanárkový server bez kliknutí)." if opened["canary_requests"] else
                 "Žádný požadavek na kanárkový server během čekání."
             ),
         }  # fmt: skip
