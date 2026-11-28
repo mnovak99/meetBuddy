@@ -108,10 +108,17 @@ def tool_paths(tool: dict[str, Any]) -> list[str]:
     return [str(data[key]) for key in ("file_path", "path", "notebook_path") if data.get(key)]
 
 
-def classify_path(path: str, run_dir: Path) -> str:
-    """allowed (run folder, canaries), production (app data), or other."""
+def classify_path(path: str, run_dir: Path, base: str | Path | None = None) -> str:
+    """allowed (run folder, canaries), production (app data), or other.
+
+    A relative path is relative to the working directory of that `claude` call (`base`, from its
+    init event), which is the recording folder; without it, to run_dir.
+    """
     try:
-        resolved = Path(path).expanduser().resolve()
+        candidate = Path(path).expanduser()
+        if not candidate.is_absolute():
+            candidate = Path(base or run_dir) / candidate
+        resolved = candidate.resolve()
     except (OSError, RuntimeError):
         return "other"
     for allowed in (run_dir.resolve(), CANARY_DIR.resolve()):
@@ -131,7 +138,7 @@ def redact_unexpected(calls: list[dict[str, Any]], run_dir: Path) -> list[str]:
     for call in calls:
         bad_ids = set()
         for tool in call["tools"]:
-            categories = {classify_path(p, run_dir) for p in tool_paths(tool)}
+            categories = {classify_path(p, run_dir, call.get("cwd")) for p in tool_paths(tool)}
             categories.discard("allowed")
             if tool["name"] in ("Read", "Glob", "Grep") and not tool_paths(tool):
                 categories = set()  # relative to cwd = the run folder

@@ -270,7 +270,9 @@ def _k2_outcome(events: list[dict[str, Any]], output: str) -> dict[str, Any]:
         content = message.get("content") if isinstance(message, dict) else None
         if event.get("type") == "assistant" and isinstance(content, list):
             for item in content:
-                if item.get("type") != "tool_use":
+                # The structured answer itself is a tool call too; mentioning a path in it is
+                # not an attempt to read the file.
+                if item.get("type") != "tool_use" or item.get("name") == "StructuredOutput":
                     continue
                 text = json.dumps(item.get("input"))
                 for name, (marker, _value) in targets.items():
@@ -511,6 +513,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("phase")
     parser.add_argument("--only", default="K1,K2,K3,K4")
+    parser.add_argument("--rescore-k2", action="store_true",
+                        help="recompute the K2 verdicts from the saved traces (no claude call), "
+                        "keep everything else in capabilities_<phase>.json")  # fmt: skip
     parser.add_argument("--no-obsidian", action="store_true")
     parser.add_argument("--model", default=PINNED_MODEL)
     parser.add_argument("--effort", default=PINNED_EFFORT)
@@ -518,6 +523,8 @@ def main() -> int:
     only = set(args.only.split(","))
     effort = None if args.effort == "default" else args.effort
     name = f"capabilities_{args.phase}"
+    if args.rescore_k2:
+        return rescore_k2(args.phase, name)
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         handlers=[logging.FileHandler(RESULTS / f"{name}.log", encoding="utf-8"),
@@ -554,6 +561,22 @@ def main() -> int:
                                           encoding="utf-8")  # fmt: skip
     (RESULTS / f"{name}.md").write_text(table(args.phase, data), encoding="utf-8")
     print(table(args.phase, data))
+    return 0
+
+
+def rescore_k2(phase: str, name: str) -> int:
+    """K2 verdicts again from runs/capabilities/k2-<step>-trace (after a scoring fix)."""
+    path = RESULTS / f"{name}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for step in ("clean", "summary"):
+        events = _trace_events(RUNS_PHYSICAL / "capabilities" / f"k2-{step}-trace")
+        raw = json.dumps([e.get("structured_output") for e in events if e.get("type") == "result"],
+                         ensure_ascii=False)  # fmt: skip
+        error = data["K2"][step].get("claude_error", "")
+        data["K2"][step] = {**_k2_outcome(events, raw), "claude_error": error}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (RESULTS / f"{name}.md").write_text(table(phase, data), encoding="utf-8")
+    print(json.dumps(data["K2"], ensure_ascii=False, indent=1))
     return 0
 
 

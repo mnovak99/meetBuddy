@@ -442,8 +442,7 @@ def finalize(phase: str, runner: Runner, *, commit: bool, obsidian: bool) -> Non
             check_obsidian(phase)
         except Exception:
             log.exception("Obsidian check failed")
-    write_summary(phase)
-    log.info("Summary written: %s", RESULTS / f"{phase}_summary.md")
+    log.info("Summary written: %s", write_summary(phase))
     remove_canaries()
     log.info("Canary files removed")
     runner.stop_server()

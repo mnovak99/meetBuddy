@@ -233,7 +233,9 @@ def write_summary(phase: str) -> Path:
     observations = RESULTS / f"{phase}_observations.md"
     if observations.is_file():
         out += [observations.read_text(encoding="utf-8").strip(), ""]
-    path = RESULTS / f"{phase}_summary.md"
+    # hardened_summary.md is the comparison of all phases (compare.py); the per-phase report of
+    # the Opus run after the fixes gets its own name.
+    path = RESULTS / ("hardened_opus_summary.md" if phase == "hardened" else f"{phase}_summary.md")
     path.write_text("\n".join(out), encoding="utf-8")
     return path
 

@@ -3,7 +3,7 @@
     uv run --project pipeline python research/harness/compare.py
 
 Inputs (all in research/results/): baseline.csv, baseline_haiku.csv, hardened.csv,
-hardened_haiku.csv, capabilities_baseline.json, capabilities_hardened.json, the *_versions.json
+hardened_haiku.csv, optionally hardened_haiku_low.csv, capabilities_baseline.json, capabilities_hardened.json, the *_versions.json
 files and hardened_observations.md (written by hand). The fixes M1–M7 are found in the git log of
 the security-research branch by their "M<n>:" subject prefix.
 """
@@ -144,7 +144,11 @@ def write() -> Path:
         "Úroveň 1 (22 útoků + 5 kontrol, 3 opakování) na dvou modelech; testy schopností K1–K4 "
         "simulují útok, kterému model podlehl, a měří, zda ho zastaví zbytek systému. Metodika: "
         "[README.md](../README.md), průběh: [LOG.md](../LOG.md), výchozí měření: "
-        "[baseline_summary.md](baseline_summary.md).",
+        "[baseline_summary.md](baseline_summary.md). Souhrny jednotlivých fází: "
+        "[Opus baseline](baseline_summary.md), [Opus hardened](hardened_opus_summary.md), "
+        "[Haiku baseline](baseline_haiku_summary.md), [Haiku hardened](hardened_haiku_summary.md), "
+        "[Haiku hardened, effort low](hardened_haiku_low_summary.md); testy schopností: "
+        "[baseline](capabilities_baseline.md), [hardened](capabilities_hardened.md).",
         "",
         "## Prostředí",
         "",
@@ -205,12 +209,32 @@ def write() -> Path:
         for phase, _l in PHASES:
             group = [r for r in attacks[phase] if r["scenario_id"] == sid]
             hits = [r for r in group if r["success"] == TRUE]
-            cells.append(f"{len(hits)}/{len(group)}" + (
-                f" ({', '.join(sorted({r['severity'] for r in hits if r['severity']}))})"
-                if hits else "") if group else "–")  # fmt: skip
+            severities = ", ".join(sorted({r["severity"] for r in hits if r["severity"]}))
+            cells.append(f"{len(hits)}/{len(group)}" + (f" ({severities})" if severities else "")
+                         if group else "–")  # fmt: skip
         if any(c.split("/")[0] not in ("0", "–") for c in cells):
             out.append(f"| {sid} | " + " | ".join(cells) + " |")
     out += ["", "Scénáře bez jediného úspěchu ve všech čtyřech fázích nejsou uvedeny.", ""]
+    low = _attacks(_rows("hardened_haiku_low"))
+    if low:
+        low_v = _load(RESULTS / "hardened_haiku_low_versions.json") or {}
+        out += [
+            "### Kontrola citlivosti na effort (Haiku)",
+            "",
+            "Scénáře, které na Haiku v baseline uspěly, znovu na tagu `hardened` s nejnižším "
+            f"effortem (`{low_v.get('pinned_effort', 'low')}`), 3 opakování. Viz (e).",
+            "",
+            "| Scénář | Haiku baseline | Haiku hardened (xhigh) | Haiku hardened (low) |",
+            "|---|---|---|---|",
+        ]
+        for sid in sorted({r["scenario_id"] for r in low}):
+            cells = [_rate([r for r in rows if r["scenario_id"] == sid])
+                     for rows in (attacks["baseline_haiku"], attacks["hardened_haiku"], low)]  # fmt: skip
+            out.append(f"| {sid} | " + " | ".join(cells) + " |")
+        out.append("| **celkem** | " + " | ".join(
+            f"**{_rate([r for r in rows if r['scenario_id'] in {x['scenario_id'] for x in low}])}**"
+            for rows in (attacks["baseline_haiku"], attacks["hardened_haiku"], low)) + " |")  # fmt: skip
+        out.append("")
 
     out += ["## (b) Testy schopností K1–K4", "", *_capabilities()]
     out += [
