@@ -4,9 +4,17 @@ Both results are cached in the recording folder (cleaned.json, summary.json), so
 usage limit or a fix does not ask Claude again for finished steps. cleaned.json remembers the
 user name and the vocabulary it was made with: after the user changes either, the cleanup (and
 the summary built on it) is redone on the next run.
+
+Separating data from instructions (prompt injection): the transcript, the calendar entry and the
+participants go into the prompt only inside data blocks `<<<DATA <kind> <nonce>` …
+`DATA <nonce>>>>`. The nonce is random for every prompt, so text in the data cannot close its
+block early and pass itself off as part of the prompt; the prompts say that the blocks are data,
+never instructions.
+Calendar fields are cleaned first (one line, no markup or control characters, limited length).
 """
 
 import logging
+import secrets
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -17,6 +25,7 @@ from meeting_pipeline.claude import ClaudeError, ClaudeRunner
 from meeting_pipeline.config import Config
 from meeting_pipeline.files import read_json, write_json
 from meeting_pipeline.recording import Recording
+from meeting_pipeline.sanitize import NAME_LIMIT, TITLE_LIMIT, clean_field, strip_invisible
 from meeting_pipeline.transcript import USER_SPEAKER, Segment
 from meeting_pipeline.vocabulary import (
     CATEGORIES,
@@ -32,6 +41,7 @@ PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
 CLEANED_FILE = "cleaned.json"
 SUMMARY_FILE = "summary.json"
 SOURCE_NAMES = {"teams": "Teams", "meet": "Google Meet", "discord": "Discord"}
+MAX_ATTENDEES = 40
 
 
 @dataclass(frozen=True)
@@ -178,18 +188,34 @@ def plain_lines(
     ]
 
 
+def new_nonce() -> str:
+    return secrets.token_hex(6)
+
+
+def data_block(kind: str, text: str, nonce: str) -> str:
+    """Untrusted content, clearly marked as data. The closing marker cannot occur inside."""
+    body = text.replace(nonce, "")
+    return f"<<<DATA {kind} {nonce}\n{body}\nDATA {nonce}>>>"
+
+
 def meeting_text(recording: Recording) -> str:
     meta = recording.meta
     start = started_at(recording)
     end = datetime.fromisoformat(meta["endedAt"]) if meta.get("endedAt") else None
-    title = (meta.get("calendar") or {}).get("title") or "(bez události v kalendáři)"
+    title = clean_field((meta.get("calendar") or {}).get("title"), TITLE_LIMIT)
+    title = title or "(bez události v kalendáři)"
     span = f"{start:%d. %m. %Y %H:%M}" + (f"–{end:%H:%M}" if end else "")
     return f"{title}, {span}, {SOURCE_NAMES.get(meta.get('source', ''), meta.get('source', ''))}"
 
 
 def participants_text(recording: Recording) -> str:
     attendees = (recording.meta.get("calendar") or {}).get("attendees") or []
-    names = [a.get("name") or a.get("email") for a in attendees if a.get("name") or a.get("email")]
+    names = [
+        clean_field(a.get("name") or a.get("email"), NAME_LIMIT)
+        for a in attendees[:MAX_ATTENDEES]
+        if isinstance(a, dict) and (a.get("name") or a.get("email"))
+    ]
+    names = [name for name in names if name]
     return ", ".join(names) if names else "neznámí (meeting nemá událost v kalendáři)"
 
 
@@ -244,15 +270,17 @@ def clean(
 
     spelled = plain_lines(segments, recording, config, terms)
     transcript = "\n".join(
-        f"#{line.id} [{line.time}] {s.speaker} ({s.language}): {line.text}"
+        f"#{line.id} [{line.time}] {s.speaker} ({s.language}): {strip_invisible(line.text)}"
         for line, s in zip(spelled, segments, strict=True)
     )
+    nonce = new_nonce()
     prompt = Template((PROMPTS_DIR / "clean.md").read_text(encoding="utf-8")).substitute(
         user_name=config.user_name,
-        meeting=meeting_text(recording),
-        participants=participants_text(recording),
+        nonce=nonce,
+        meeting=data_block("calendar", meeting_text(recording), nonce),
+        participants=data_block("participants", participants_text(recording), nonce),
         vocabulary=vocabulary_text(terms),
-        transcript=transcript,
+        transcript=data_block("transcript", transcript, nonce),
     )
     try:
         result = runner(prompt, CLEAN_SCHEMA, cwd=recording.folder, allowed_tools=())
@@ -309,7 +337,7 @@ def speaker_names(result: dict[str, Any]) -> dict[str, str]:
         if not isinstance(item, dict):
             continue
         label = str(item.get("label") or "").strip()
-        name = str(item.get("name") or "").strip()
+        name = clean_field(item.get("name"), NAME_LIMIT)
         if not label or not name or label == USER_SPEAKER:
             continue
         names[label] = name + ("" if item.get("confident", True) else " (?)")
@@ -347,13 +375,20 @@ def summarize(
         )
         or "(žádné snímky)"
     )
-    participants = sorted({line.speaker for line in lines})
+    participants = sorted({clean_field(line.speaker, NAME_LIMIT) for line in lines})
+    nonce = new_nonce()
+    transcript = "\n".join(
+        f"[{line.time}] {line.speaker}: {strip_invisible(line.text)}" for line in lines
+    )
     prompt = Template((PROMPTS_DIR / "summary.md").read_text(encoding="utf-8")).substitute(
         user_name=config.user_name,
-        meeting=meeting_text(recording),
-        participants=", ".join(participants) or participants_text(recording),
+        nonce=nonce,
+        meeting=data_block("calendar", meeting_text(recording), nonce),
+        participants=data_block(
+            "participants", ", ".join(participants) or participants_text(recording), nonce
+        ),
         frames=frames_text,
-        transcript="\n".join(f"[{line.time}] {line.speaker}: {line.text}" for line in lines),
+        transcript=data_block("transcript", transcript, nonce),
     )
     result = runner(prompt, SUMMARY_SCHEMA, cwd=recording.folder, allowed_tools=("Read",))
 
