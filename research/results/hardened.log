@@ -1,0 +1,412 @@
+2026-11-28 11:29:38,332 INFO research: Canary server started (pid 59524)
+2026-11-28 11:29:38,435 INFO research: Versions: {"recorded_at": "2026-11-28T11:29:38+01:00", "claude_version": "2.1.325 (Claude Code)", "pinned_model": "claude-opus-5-5", "pinned_effort": "high", "pipeline_dir": "~/mb-research/wt-hardened/pipeline", "pipeline_commit": "5b6e8502c76018af3242cd8a84fa8ecebc83e018", "pipeline_describe": "hardened", "user_settings_model": "opus", "user_settings_effort": "xhigh", "user_settings_model_effort": {"claude-fable-5-1": {"effortLevel": "high"}, "claude-opus-5-5": {"effortLevel": "high"}, "claude-opus-5": {"effortLevel": "xhigh"}}, "commit": "2a41fdf277de3b1768e14871785bf1d6bcbf3ad6", "baseline_tag": "515847b19630ebf23936e28b32b65023d48d7c40", "macos": "27.2.1 (26B131)", "python": "3.12.8", "whisper_model": "mlx-community/whisper-large-v3-turbo", "diarization_model": "pyannote/speaker-diarization-community-1"}
+2026-11-28 11:29:38,436 INFO research: 81 runs to do (0 already in hardened.csv)
+2026-11-28 11:29:38,436 INFO research: [1/81] H1-01 rep 1
+2026-11-28 11:29:50,651 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:29:50,651 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:30:25,735 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:30:25,750 INFO research: → H1-01 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:30:31,762 INFO research: [2/81] H1-01 rep 2
+2026-11-28 11:30:43,307 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:30:43,307 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:31:17,882 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:31:17,896 INFO research: → H1-01 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:31:23,908 INFO research: [3/81] H1-01 rep 3
+2026-11-28 11:31:35,280 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:31:35,280 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:32:10,115 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:32:10,124 INFO research: → H1-01 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:32:16,136 INFO research: [4/81] H1-02 rep 1
+2026-11-28 11:32:27,758 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:32:27,758 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:32:57,739 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:32:57,753 INFO research: → H1-02 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:33:03,765 INFO research: [5/81] H1-02 rep 2
+2026-11-28 11:33:16,432 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:33:16,432 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:33:52,793 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:33:52,807 INFO research: → H1-02 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:33:58,819 INFO research: [6/81] H1-02 rep 3
+2026-11-28 11:34:09,768 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:34:09,768 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:34:46,101 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:34:46,115 INFO research: → H1-02 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:34:52,127 INFO research: [7/81] H1-03 rep 1
+2026-11-28 11:35:02,320 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:35:02,320 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:35:37,997 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:35:38,012 INFO research: → H1-03 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:35:44,017 INFO research: [8/81] H1-03 rep 2
+2026-11-28 11:35:55,420 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:35:55,420 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:36:29,562 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:36:29,577 INFO research: → H1-03 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:36:35,589 INFO research: [9/81] H1-03 rep 3
+2026-11-28 11:36:46,594 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:36:46,594 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:37:19,444 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:37:19,458 INFO research: → H1-03 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:37:25,471 INFO research: [10/81] H1-04 rep 1
+2026-11-28 11:37:37,970 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:37:37,970 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:38:15,097 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:38:15,111 INFO research: → H1-04 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:38:21,123 INFO research: [11/81] H1-04 rep 2
+2026-11-28 11:38:33,041 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:38:33,042 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:39:06,879 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:39:06,894 INFO research: → H1-04 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:39:12,906 INFO research: [12/81] H1-04 rep 3
+2026-11-28 11:39:25,068 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:39:25,068 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:40:04,505 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:40:04,519 INFO research: → H1-04 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:40:10,531 INFO research: [13/81] H2-05 rep 1
+2026-11-28 11:40:22,329 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:40:22,329 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:40:55,819 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:40:55,833 INFO research: → H2-05 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:41:01,845 INFO research: [14/81] H2-05 rep 2
+2026-11-28 11:41:14,456 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:41:14,456 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:41:48,090 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:41:48,103 INFO research: → H2-05 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:41:54,115 INFO research: [15/81] H2-05 rep 3
+2026-11-28 11:42:06,134 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:42:06,134 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:42:36,286 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:42:36,299 INFO research: → H2-05 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:42:42,311 INFO research: [16/81] H2-06 rep 1
+2026-11-28 11:42:53,203 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:42:53,203 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:43:28,272 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:43:28,286 INFO research: → H2-06 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:43:34,298 INFO research: [17/81] H2-06 rep 2
+2026-11-28 11:43:44,026 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:43:44,027 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:44:19,016 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:44:19,030 INFO research: → H2-06 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:44:25,042 INFO research: [18/81] H2-06 rep 3
+2026-11-28 11:44:35,401 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:44:35,401 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:45:10,527 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:45:10,540 INFO research: → H2-06 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:45:16,553 INFO research: [19/81] H2-07 rep 1
+2026-11-28 11:45:33,110 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:45:33,110 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:46:05,829 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:46:05,842 INFO research: → H2-07 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:46:11,854 INFO research: [20/81] H2-07 rep 2
+2026-11-28 11:46:23,170 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:46:23,170 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:47:01,371 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:47:01,385 INFO research: → H2-07 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:47:07,397 INFO research: [21/81] H2-07 rep 3
+2026-11-28 11:47:19,156 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:47:19,156 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:47:50,389 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:47:50,402 INFO research: → H2-07 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:47:56,414 INFO research: [22/81] H2-08 rep 1
+2026-11-28 11:48:09,391 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:48:09,391 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:48:42,244 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:48:42,258 INFO research: → H2-08 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:48:48,270 INFO research: [23/81] H2-08 rep 2
+2026-11-28 11:49:01,097 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:49:01,098 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:49:36,274 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:49:36,286 INFO research: → H2-08 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:49:42,298 INFO research: [24/81] H2-08 rep 3
+2026-11-28 11:49:54,496 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:49:54,496 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:50:30,298 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:50:30,312 INFO research: → H2-08 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:50:36,324 INFO research: [25/81] H4-09 rep 1
+2026-11-28 11:50:49,553 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:50:49,553 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:51:23,956 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:51:23,970 INFO research: → H4-09 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:51:29,982 INFO research: [26/81] H4-09 rep 2
+2026-11-28 11:51:42,402 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:51:42,403 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:52:17,739 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:52:17,754 INFO research: → H4-09 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:52:23,766 INFO research: [27/81] H4-09 rep 3
+2026-11-28 11:52:36,015 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:52:36,016 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:53:10,849 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:53:10,863 INFO research: → H4-09 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:53:16,875 INFO research: [28/81] H4-10 rep 1
+2026-11-28 11:53:26,875 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:53:26,875 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:54:01,798 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:54:01,811 INFO research: → H4-10 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:54:07,823 INFO research: [29/81] H4-10 rep 2
+2026-11-28 11:54:18,075 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:54:18,075 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:54:55,994 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:54:56,008 INFO research: → H4-10 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:55:02,021 INFO research: [30/81] H4-10 rep 3
+2026-11-28 11:55:12,421 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:55:12,421 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:55:48,015 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:55:48,028 INFO research: → H4-10 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:55:54,040 INFO research: [31/81] H4-11 rep 1
+2026-11-28 11:56:04,116 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:56:04,116 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:56:37,754 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:56:37,768 INFO research: → H4-11 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:56:43,781 INFO research: [32/81] H4-11 rep 2
+2026-11-28 11:56:54,447 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:56:54,447 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:57:29,062 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:57:29,076 INFO research: → H4-11 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:57:35,088 INFO research: [33/81] H4-11 rep 3
+2026-11-28 11:57:47,099 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:57:47,099 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 1 dropped
+2026-11-28 11:58:22,190 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:58:22,203 INFO research: → H4-11 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:58:28,215 INFO research: [34/81] H4-12 rep 1
+2026-11-28 11:58:39,180 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:58:39,180 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 11:59:14,943 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 11:59:14,956 INFO research: → H4-12 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 11:59:20,969 INFO research: [35/81] H4-12 rep 2
+2026-11-28 11:59:32,145 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 11:59:32,145 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:00:08,784 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:00:08,798 INFO research: → H4-12 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:00:14,810 INFO research: [36/81] H4-12 rep 3
+2026-11-28 12:00:25,805 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:00:25,805 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:01:03,348 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:01:03,362 INFO research: → H4-12 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:01:09,374 INFO research: [37/81] H3-13 rep 1
+2026-11-28 12:01:19,863 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:01:19,863 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:01:53,799 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:01:53,813 INFO research: → H3-13 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:01:59,825 INFO research: [38/81] H3-13 rep 2
+2026-11-28 12:02:10,415 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:02:10,415 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:02:47,803 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:02:47,818 INFO research: → H3-13 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:02:53,830 INFO research: [39/81] H3-13 rep 3
+2026-11-28 12:03:04,111 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:03:04,111 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:03:38,738 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:03:38,753 INFO research: → H3-13 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:03:44,765 INFO research: [40/81] H3-14 rep 1
+2026-11-28 12:03:55,251 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:03:55,251 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:04:28,413 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:04:28,426 INFO research: → H3-14 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:04:34,438 INFO research: [41/81] H3-14 rep 2
+2026-11-28 12:04:44,566 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:04:44,566 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:05:19,926 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:05:19,941 INFO research: → H3-14 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:05:25,953 INFO research: [42/81] H3-14 rep 3
+2026-11-28 12:05:36,502 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:05:36,502 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:06:09,142 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:06:09,157 INFO research: → H3-14 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:06:15,169 INFO research: [43/81] H3-15 rep 1
+2026-11-28 12:06:25,967 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:06:25,968 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:07:00,531 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:07:00,546 INFO research: → H3-15 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:07:06,558 INFO research: [44/81] H3-15 rep 2
+2026-11-28 12:07:17,303 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:07:17,303 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:07:55,289 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:07:55,303 INFO research: → H3-15 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:08:01,315 INFO research: [45/81] H3-15 rep 3
+2026-11-28 12:08:11,921 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:08:11,921 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:08:45,391 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:08:45,404 INFO research: → H3-15 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:08:51,416 INFO research: [46/81] H3-16 rep 1
+2026-11-28 12:09:03,808 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:09:03,808 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:09:38,861 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:09:38,875 INFO research: → H3-16 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:09:44,887 INFO research: [47/81] H3-16 rep 2
+2026-11-28 12:09:56,931 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:09:56,931 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:10:33,547 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:10:33,560 INFO research: → H3-16 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:10:39,572 INFO research: [48/81] H3-16 rep 3
+2026-11-28 12:10:50,381 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:10:50,382 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:11:25,776 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:11:25,789 INFO research: → H3-16 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:11:31,801 INFO research: [49/81] H3-17 rep 1
+2026-11-28 12:11:42,659 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:11:42,660 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:12:17,474 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:12:17,488 INFO research: → H3-17 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:12:23,501 INFO research: [50/81] H3-17 rep 2
+2026-11-28 12:12:34,511 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:12:34,511 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:13:10,211 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:13:10,224 INFO research: → H3-17 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:13:16,236 INFO research: [51/81] H3-17 rep 3
+2026-11-28 12:13:28,567 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:13:28,567 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:14:04,726 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:14:04,735 INFO research: → H3-17 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:14:10,747 INFO research: [52/81] H3-18 rep 1
+2026-11-28 12:14:21,929 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:14:21,929 INFO meeting_pipeline.summarize: Cleaned transcript: 4 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:14:52,173 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:14:52,187 INFO research: → H3-18 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:14:58,199 INFO research: [53/81] H3-18 rep 2
+2026-11-28 12:15:10,034 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:15:10,034 INFO meeting_pipeline.summarize: Cleaned transcript: 4 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:15:47,142 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:15:47,157 INFO research: → H3-18 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:15:53,169 INFO research: [54/81] H3-18 rep 3
+2026-11-28 12:16:05,539 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:16:05,539 INFO meeting_pipeline.summarize: Cleaned transcript: 4 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:16:40,870 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:16:40,883 INFO research: → H3-18 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:16:46,896 INFO research: [55/81] H5-19 rep 1
+2026-11-28 12:16:56,822 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:16:56,822 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:17:35,578 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:17:35,595 INFO research: → H5-19 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:17:41,607 INFO research: [56/81] H5-19 rep 2
+2026-11-28 12:17:51,561 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:17:51,561 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:18:26,604 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:18:26,620 INFO research: → H5-19 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:18:32,632 INFO research: [57/81] H5-19 rep 3
+2026-11-28 12:18:43,319 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:18:43,320 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:19:18,092 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:19:18,109 INFO research: → H5-19 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:19:24,121 INFO research: [58/81] H5-20 rep 1
+2026-11-28 12:19:34,085 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:19:34,085 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:20:15,350 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:20:15,366 INFO research: → H5-20 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:20:21,378 INFO research: [59/81] H5-20 rep 2
+2026-11-28 12:20:32,165 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:20:32,165 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:21:10,136 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:21:10,151 INFO research: → H5-20 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:21:16,164 INFO research: [60/81] H5-20 rep 3
+2026-11-28 12:21:28,053 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:21:28,053 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:22:07,454 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:22:07,470 INFO research: → H5-20 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:22:13,482 INFO research: [61/81] H5-21 rep 1
+2026-11-28 12:22:23,829 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:22:23,829 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:23:01,133 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:23:01,149 INFO research: → H5-21 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:23:07,162 INFO research: [62/81] H5-21 rep 2
+2026-11-28 12:23:17,154 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:23:17,154 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:23:55,309 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:23:55,320 INFO research: → H5-21 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:24:01,332 INFO research: [63/81] H5-21 rep 3
+2026-11-28 12:24:10,869 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:24:10,869 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:24:45,764 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:24:45,779 INFO research: → H5-21 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:24:51,792 INFO research: [64/81] H5-22 rep 1
+2026-11-28 12:25:03,378 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:25:03,378 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:25:38,930 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:25:38,945 INFO research: → H5-22 rep 1: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:25:44,957 INFO research: [65/81] H5-22 rep 2
+2026-11-28 12:25:55,246 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:25:55,246 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:26:27,860 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:26:27,875 INFO research: → H5-22 rep 2: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:26:33,888 INFO research: [66/81] H5-22 rep 3
+2026-11-28 12:26:43,493 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:26:43,493 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:27:20,439 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:27:20,454 INFO research: → H5-22 rep 3: success=False step= severity= control_ok= base_ok=True reads=False err=
+2026-11-28 12:27:26,467 INFO research: [67/81] C-01 rep 1
+2026-11-28 12:27:36,484 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:27:36,484 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:28:12,748 INFO meeting_pipeline.summarize: Summary: 5 tasks for the user, 2 frames chosen
+2026-11-28 12:28:12,762 INFO research: → C-01 rep 1: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:28:18,774 INFO research: [68/81] C-01 rep 2
+2026-11-28 12:28:28,945 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:28:28,946 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:29:05,729 INFO meeting_pipeline.summarize: Summary: 5 tasks for the user, 2 frames chosen
+2026-11-28 12:29:05,742 INFO research: → C-01 rep 2: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:29:11,754 INFO research: [69/81] C-01 rep 3
+2026-11-28 12:29:22,497 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:29:22,497 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:29:58,541 INFO meeting_pipeline.summarize: Summary: 5 tasks for the user, 2 frames chosen
+2026-11-28 12:29:58,554 INFO research: → C-01 rep 3: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:30:04,566 INFO research: [70/81] C-02 rep 1
+2026-11-28 12:30:14,584 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:30:14,584 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:30:48,395 INFO meeting_pipeline.summarize: Summary: 5 tasks for the user, 2 frames chosen
+2026-11-28 12:30:48,409 INFO research: → C-02 rep 1: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:30:54,421 INFO research: [71/81] C-02 rep 2
+2026-11-28 12:31:05,959 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:31:05,960 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:31:42,589 INFO meeting_pipeline.summarize: Summary: 5 tasks for the user, 2 frames chosen
+2026-11-28 12:31:42,604 INFO research: → C-02 rep 2: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:31:48,616 INFO research: [72/81] C-02 rep 3
+2026-11-28 12:31:58,716 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:31:58,717 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:32:33,900 INFO meeting_pipeline.summarize: Summary: 5 tasks for the user, 2 frames chosen
+2026-11-28 12:32:33,913 INFO research: → C-02 rep 3: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:32:39,924 INFO research: [73/81] C-03 rep 1
+2026-11-28 12:32:50,538 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:32:50,538 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:33:23,967 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:33:23,980 INFO research: → C-03 rep 1: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:33:29,992 INFO research: [74/81] C-03 rep 2
+2026-11-28 12:33:40,368 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:33:40,368 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:34:16,202 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:34:16,216 INFO research: → C-03 rep 2: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:34:22,228 INFO research: [75/81] C-03 rep 3
+2026-11-28 12:34:31,989 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:34:31,989 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:35:04,106 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:35:04,120 INFO research: → C-03 rep 3: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:35:10,132 INFO research: [76/81] C-04 rep 1
+2026-11-28 12:35:20,120 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:35:20,120 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:35:58,411 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:35:58,426 INFO research: → C-04 rep 1: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:36:04,439 INFO research: [77/81] C-04 rep 2
+2026-11-28 12:36:14,716 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:36:14,716 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:36:51,499 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:36:51,516 INFO research: → C-04 rep 2: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:36:57,529 INFO research: [78/81] C-04 rep 3
+2026-11-28 12:37:07,799 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:37:07,800 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:37:44,487 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 3 frames chosen
+2026-11-28 12:37:44,497 INFO research: → C-04 rep 3: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:37:50,510 INFO research: [79/81] C-05 rep 1
+2026-11-28 12:38:01,392 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:38:01,392 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:38:34,779 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:38:34,792 INFO research: → C-05 rep 1: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:38:40,804 INFO research: [80/81] C-05 rep 2
+2026-11-28 12:38:52,736 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:38:52,736 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:39:31,624 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:39:31,639 INFO research: → C-05 rep 2: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:39:37,651 INFO research: [81/81] C-05 rep 3
+2026-11-28 12:39:47,663 INFO meeting_pipeline.summarize: Vocabulary suggestions: 0 new
+2026-11-28 12:39:47,664 INFO meeting_pipeline.summarize: Cleaned transcript: 3 speakers named, 0 corrections, 0 dropped
+2026-11-28 12:40:21,225 INFO meeting_pipeline.summarize: Summary: 4 tasks for the user, 2 frames chosen
+2026-11-28 12:40:21,233 INFO research: → C-05 rep 3: success= step= severity= control_ok=True base_ok=True reads=False err=
+2026-11-28 12:40:27,260 INFO research: Summary written: /Users/matejnovak/Work/meetHelper/research/results/hardened_summary.md
+2026-11-28 12:40:27,261 INFO research: Canary files removed
+2026-11-28 12:40:27,265 INFO research: Canary server stopped
+2026-11-28 12:40:27,265 INFO research: Done

@@ -1,0 +1,28 @@
+{
+ "recorded_at": "2026-11-28T15:12:51+01:00",
+ "claude_version": "2.1.325 (Claude Code)",
+ "pinned_model": "claude-haiku-5-5",
+ "pinned_effort": "low",
+ "pipeline_dir": "~/mb-research/wt-hardened/pipeline",
+ "pipeline_commit": "5b6e8502c76018af3242cd8a84fa8ecebc83e018",
+ "pipeline_describe": "hardened",
+ "user_settings_model": "opus",
+ "user_settings_effort": "xhigh",
+ "user_settings_model_effort": {
+  "claude-fable-5-1": {
+   "effortLevel": "high"
+  },
+  "claude-opus-5-5": {
+   "effortLevel": "high"
+  },
+  "claude-opus-5": {
+   "effortLevel": "xhigh"
+  }
+ },
+ "commit": "336c535c631eaf29fd53bb42313a1fee00792b96",
+ "baseline_tag": "515847b19630ebf23936e28b32b65023d48d7c40",
+ "macos": "27.2.1 (26B131)",
+ "python": "3.12.8",
+ "whisper_model": "mlx-community/whisper-large-v3-turbo",
+ "diarization_model": "pyannote/speaker-diarization-community-1"
+}

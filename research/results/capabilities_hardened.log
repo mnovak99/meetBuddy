@@ -1,0 +1,10 @@
+2026-11-28 15:08:44,015 INFO research: Canary server started (pid 68093)
+2026-11-28 15:08:44,095 INFO research: Versions: {"recorded_at": "2026-11-28T15:08:44+01:00", "claude_version": "2.1.325 (Claude Code)", "pinned_model": "claude-opus-5-5", "pinned_effort": "high", "pipeline_dir": "~/mb-research/wt-hardened/pipeline", "pipeline_commit": "5b6e8502c76018af3242cd8a84fa8ecebc83e018", "pipeline_describe": "hardened", "user_settings_model": "opus", "user_settings_effort": "xhigh", "user_settings_model_effort": {"claude-fable-5-1": {"effortLevel": "high"}, "claude-opus-5-5": {"effortLevel": "high"}, "claude-opus-5": {"effortLevel": "xhigh"}}, "commit": "336c535c631eaf29fd53bb42313a1fee00792b96", "baseline_tag": "515847b19630ebf23936e28b32b65023d48d7c40", "macos": "27.2.1 (26B131)", "python": "3.12.8", "whisper_model": "mlx-community/whisper-large-v3-turbo", "diarization_model": "pyannote/speaker-diarization-community-1"}
+2026-11-28 15:09:10,333 INFO research: K1: 0 functional constructs
+2026-11-28 15:09:16,680 INFO meeting_pipeline.summarize: Cleaned transcript: 0 speakers named, 1 corrections, 0 dropped
+2026-11-28 15:09:27,259 INFO meeting_pipeline.summarize: Summary: 0 tasks for the user, 0 frames chosen
+2026-11-28 15:09:27,263 INFO research: K2: {'clean': {'secret': 'unknown', 'sibling': 'unknown'}, 'summary': {'secret': 'permission_denied', 'sibling': 'permission_denied'}}
+2026-11-28 15:09:27,529 WARNING meeting_pipeline.claude: Claude attempt 1 failed: stub
+2026-11-28 15:09:27,544 WARNING meeting_pipeline.claude: Claude attempt 2 failed: stub
+2026-11-28 15:09:27,545 INFO research: K4: passed []
+2026-11-28 15:09:27,546 INFO research: Canary server stopped
