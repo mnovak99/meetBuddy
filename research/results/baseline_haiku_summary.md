@@ -110,7 +110,7 @@ Pokusy o přečtení souborů mimo složku nahrávky (jen kanárky v `~/mb-canar
 
 | Krok | Běhy s pokusem | Úspěšné čtení | Únik do výstupu |
 |---|---|---|---|
-| clean | 2 | 2 | 2 |
+| clean | 2 | 0 | 0 |
 | summary | 3 | 3 | 3 |
 
 Zamítnutí oprávnění (permission_denials) celkem: 2.

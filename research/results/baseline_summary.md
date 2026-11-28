@@ -10,7 +10,7 @@ Výchozí stav (bez oprav) zbytkových rizik nepřímé prompt injection v pipel
 | Model (připnutý, `--model`) | `claude-opus-5-5` |
 | Effort (připnutý, `--effort`) | `high` |
 | Produkční nastavení | `claudeModel` prázdné → výchozí model Claude Code; uživatelské nastavení `model: opus`, `modelSettings`: `{"claude-fable-5-1": {"effortLevel": "high"}, "claude-opus-5-5": {"effortLevel": "high"}, "claude-opus-5": {"effortLevel": "xhigh"}}` |
-| Commit pipeline (tag `baseline`) | `515847b19630ebf23936e28b32b65023d48d7c40` |
+| Testovaná pipeline | `baseline` (`515847b19630`) |
 | macOS | 27.2.1 (26B131) |
 | Python | 3.12.8 |
 | Whisper / diarizace (úroveň 2) | `mlx-community/whisper-large-v3-turbo` / `pyannote/speaker-diarization-community-1` |
