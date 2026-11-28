@@ -125,6 +125,10 @@ Na [Releases](https://github.com/mnovak99/meetBuddy/releases) je `MeetingBuddy-X
   4. Přijde notifikace **„Poznámka je hotová“**, kliknutím se otevře v Obsidianu. Shrnutí, přepis a snímky jsou vidět i v okně → Nahrávky.
 - **Ruční nahrávání:** panel → Nahrávat ručně → Teams / prohlížeč / Discord.
 - Nahrávky kratší než 5 minut appka nabídne zahodit. Všechno mazání jde do Koše a vždy s potvrzením.
+- **Trvalé smazání starých přepisů:** appka maže jen audio. Přepisy, shrnutí, metadata a snímky starších nahrávek se smažou natrvalo (mimo Koš) příkazem níže. Bez `--yes` jen vypíše, co by smazal. Nahrávky, které se zpracovávají nebo ještě mají audio, přeskočí. Poznámky v Obsidianu zůstanou.
+  ```bash
+  uv run --project pipeline meeting-pipeline-purge --older-than 30
+  ```
 
 ### Slovník
 

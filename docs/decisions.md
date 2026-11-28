@@ -169,6 +169,14 @@ Technical findings that are not obvious from the code. Product decisions live in
   `--force` (clears diarization, transcript, cleaned and summary caches).
 - Úložiště: old audio and whole recordings go to the Trash after a confirmation; notes older than
   N months move to Meetings/Archiv/YYYY/MM with their attachments (links keep working).
+- Text retention (security research H6): the app only trashes audio, so the transcript,
+  cleaned transcript, summary, diarization, meta.json and frames stayed forever (and in the
+  Trash). `meeting-pipeline-purge --older-than N [--yes]` (pipeline/retention.py) deletes old
+  recording folders for good, skipping folders being processed or still holding audio; without
+  `--yes` it only lists. Next step, not done yet: a "Trvale smazat přepisy starší než N dní"
+  action in Úložiště that shows the list (the command's output), asks for confirmation and runs
+  the command with `--yes`, plus a `textRetentionDays` setting. Kept out of the app for now:
+  it needs a new setting, a confirmation dialog and a Swift test, more than a small change.
 - Start at login: `SMAppService.mainApp` with the "requires approval" state handled.
 - The HF token can be replaced from Nastavení (stored with the `security` tool, like the pipeline
   reads it).
