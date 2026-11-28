@@ -2,7 +2,7 @@
   "mcpServers": {
     "XcodeBuildMCP": {
       "command": "npx",
-      "args": ["-y", "xcodebuildmcp@latest", "mcp"],
+      "args": ["-y", "xcodebuildmcp@2.7.0", "mcp"],
       "env": {
         "XCODEBUILDMCP_ENABLED_WORKFLOWS": "macos,project-discovery,logging,utilities"
       }
@@ -13,7 +13,7 @@
     },
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
+      "args": ["-y", "@upstash/context7-mcp@4.9.1"]
     }
   }
 }

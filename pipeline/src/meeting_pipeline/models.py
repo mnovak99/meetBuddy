@@ -6,6 +6,7 @@ model (download, loading, inference) is raised as ModelError, so the CLI can rep
 status.json instead of dying with a traceback.
 """
 
+import functools
 import logging
 import os
 from dataclasses import dataclass
@@ -18,6 +19,11 @@ log = logging.getLogger(__name__)
 
 DIARIZATION_MODEL = "pyannote/speaker-diarization-community-1"
 WHISPER_MODEL = "mlx-community/whisper-large-v3-turbo"
+# Pinned revisions (commit hashes on Hugging Face). Without them a new upload to the same repo,
+# by its owner or by whoever takes the account over, would be downloaded and run on the next
+# fresh download. To update: test the new revision, then change the hash here.
+DIARIZATION_REVISION = "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee"
+WHISPER_REVISIONS = {WHISPER_MODEL: "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb"}
 # Leave CPU for VS Code and Docker: the pipeline runs in the background anyway.
 TORCH_THREADS = 4
 
@@ -68,7 +74,10 @@ def diarize(samples: np.ndarray, token: str | None, *, threads: int = TORCH_THRE
         )
     torch.set_num_threads(threads)
     try:
-        pipeline = Pipeline.from_pretrained(DIARIZATION_MODEL, token=token)
+        # The revision also applies to the segmentation and embedding models inside the repo.
+        pipeline = Pipeline.from_pretrained(
+            DIARIZATION_MODEL, token=token, revision=DIARIZATION_REVISION
+        )
     except Exception as exc:  # the hub raises various HTTP errors for gated models
         text = str(exc)
         if any(hint in text for hint in ("403", "gated", "restricted", "accept")):
@@ -116,7 +125,7 @@ def transcribe(
     try:
         result = mlx_whisper.transcribe(
             samples,
-            path_or_hf_repo=model,
+            path_or_hf_repo=whisper_path(model),
             initial_prompt=initial_prompt,
             language=language,
             # Each chunk stands alone; carrying text over makes Whisper repeat itself in silence.
@@ -134,6 +143,19 @@ def transcribe(
         if s["text"].strip()
     ]
     return str(result["language"]), segments
+
+
+@functools.cache
+def whisper_path(model: str) -> str:
+    """The local folder of `model` at its pinned revision (downloaded if needed); a repo without a
+    pinned revision (a custom `whisperModel`) is passed on as is, i.e. its latest upload."""
+    revision = WHISPER_REVISIONS.get(model)
+    if revision is None:
+        log.warning("Whisper model %s has no pinned revision; its latest version is used", model)
+        return model
+    from huggingface_hub import snapshot_download
+
+    return snapshot_download(repo_id=model, revision=revision)
 
 
 def max_tokens(seconds: float) -> int:

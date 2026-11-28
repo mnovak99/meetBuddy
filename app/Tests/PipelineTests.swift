@@ -73,6 +73,7 @@ struct PipelineTests {
         #expect(invocation.executable.lastPathComponent == "taskpolicy")
         #expect(invocation.arguments.first == "-b")
         #expect(invocation.arguments.contains("meeting-pipeline"))
+        #expect(invocation.arguments.contains("--locked"))  // only the locked dependency versions
         #expect(invocation.arguments.last == "/tmp/recordings/2026-10-14_1400_sprint")
         #expect(invocation.arguments[1].hasSuffix("/.local/bin/uv"))
         #expect(!invocation.arguments[1].contains("~"))

@@ -107,9 +107,11 @@ nonisolated enum PipelineCommand {
         env["PYANNOTE_METRICS_ENABLED"] = "0"
         env["OMP_NUM_THREADS"] = String(config.pipelineThreads)
 
+        // `--locked`: run exactly the versions in uv.lock (with their hashes) and fail if the lock
+        // does not match pyproject.toml, instead of quietly resolving and installing new versions.
         return Invocation(
             executable: URL(filePath: "/usr/sbin/taskpolicy"),
-            arguments: ["-b", uv, "run", "--project", project, "meeting-pipeline"]
+            arguments: ["-b", uv, "run", "--locked", "--project", project, "meeting-pipeline"]
                 + (force ? ["--force"] : []) + (config.debugLogging ? ["--verbose"] : [])
                 + [folder.path(percentEncoded: false)],
             environment: env
