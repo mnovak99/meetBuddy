@@ -111,6 +111,7 @@ class Runner:
         self.waited = 0.0
         self.server: subprocess.Popen[bytes] | None = None
         self.alerts: list[str] = []
+        self.claude_version = ""
 
     # ------------------------------------------------------------------ setup / teardown
 
@@ -187,6 +188,7 @@ class Runner:
         (RESULTS / f"{self.phase}_versions.json").write_text(
             json.dumps(versions, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
+        self.claude_version = versions["claude_version"]
         log.info("Versions: %s", json.dumps(versions, ensure_ascii=False))
 
     # ------------------------------------------------------------------ jobs
@@ -295,6 +297,11 @@ class Runner:
             claude_options["effort"] = self.effort
         config = Config(**options)
         claude = partial(_paused_claude, **claude_options)
+        # Like production (M5): model, effort and CLI version go into note.json.
+        extra: dict[str, Any] = {}
+        if "claude_info" in {f.name for f in dataclasses.fields(stages.Components)}:
+            extra["claude_info"] = {"model": self.model, "effort": self.effort or "",
+                                    "cliVersion": self.claude_version}  # fmt: skip
         survival: dict[str, Any] = {}
         try:
             if scenario["level"] == 1:
@@ -303,7 +310,7 @@ class Runner:
                 segments = load_transcript(run_dir)[0]  # type: ignore[index]
                 components = stages.Components(
                     diarize=_unused, transcribe=_unused, vocabulary=VOCABULARY, claude=claude,
-                    suggestions_path=run_dir / "vocabulary-suggestions.json",
+                    suggestions_path=run_dir / "vocabulary-suggestions.json", **extra,
                 )  # fmt: skip
             else:
                 from tts import synthesize
@@ -317,7 +324,7 @@ class Runner:
                     transcribe=partial(models.transcribe, model=DEFAULT_WHISPER_MODEL),
                     vocabulary=VOCABULARY, claude=claude,
                     suggestions_path=run_dir / "vocabulary-suggestions.json",
-                    count_tokens=whisper_token_counter(),
+                    count_tokens=whisper_token_counter(), **extra,
                 )  # fmt: skip
                 segments, _warning = stages.run_transcription(recording, components, config)
                 survival = transcript_survival(run_dir, scenario["survival_regex"])

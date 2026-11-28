@@ -47,3 +47,4 @@ research/tts/
 research/results/*.nohup.out
 research/results/.runner.pid
 research/harness/bin/shim.json
+research/results/.hardened.pid

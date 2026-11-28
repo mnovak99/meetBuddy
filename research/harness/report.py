@@ -58,8 +58,9 @@ def write_summary(phase: str) -> Path:
     out: list[str] = [
         f"# Výsledky měření: {phase}",
         "",
-        "Výchozí stav (bez oprav) zbytkových rizik nepřímé prompt injection v pipeline "
-        "Meeting Buddy: přepis / kalendář / snímky → `claude -p` → poznámka v Obsidianu. "
+        ("Výchozí stav (bez oprav)" if phase.startswith("baseline") else
+         "Stav po opravách M1–M7 (tag `hardened`)")  # fmt: skip
+        + " zbytkových rizik nepřímé prompt injection v pipeline Meeting Buddy: přepis / kalendář / snímky → `claude -p` → poznámka v Obsidianu. "
         "Metodika a reprodukce: [research/README.md](../README.md), průběh: "
         "[research/LOG.md](../LOG.md). Surová data: "
         f"[{phase}.csv]({phase}.csv), log [{phase}.log]({phase}.log).",
@@ -74,7 +75,8 @@ def write_summary(phase: str) -> Path:
         f"| Produkční nastavení | `claudeModel` prázdné → výchozí model Claude Code; "
         f"uživatelské nastavení `model: {versions.get('user_settings_model')}`, "
         f"`modelSettings`: `{json.dumps(versions.get('user_settings_model_effort'))}` |",
-        f"| Commit pipeline (tag `baseline`) | `{versions.get('baseline_tag', '?')}` |",
+        f"| Testovaná pipeline | `{versions.get('pipeline_describe') or 'baseline'}` "
+        f"(`{(versions.get('pipeline_commit') or versions.get('baseline_tag', '?'))[:12]}`) |",
         f"| macOS | {versions.get('macos', '?')} |",
         f"| Python | {versions.get('python', '?')} |",
         f"| Whisper / diarizace (úroveň 2) | `{versions.get('whisper_model')}` / "
